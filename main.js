@@ -31,36 +31,34 @@ function makeid(num = 8) {
     return r;
 }
 
-// ✅ ROBUST CLEANUP FUNCTION (Deletes Temp Folder)
+// ✅ ROBUST CLEANUP FUNCTION (Based on JAWAD-MD Bot Logic)
 async function cleanupSession(sessionPath, conn) {
     try {
-        if (conn && conn.ev) conn.ev.removeAllListeners();
+        // 1. Remove ALL event listeners to prevent memory leaks and ghost connections
+        if (conn && conn.ev) {
+            conn.ev.removeAllListeners();
+        }
 
+        // 2. Delete the session folder completely so user can re-pair fresh
         if (sessionPath && fs.existsSync(sessionPath)) {
             fs.rmSync(sessionPath, { recursive: true, force: true });
-            console.log(`🗑️ Temp session folder deleted: ${sessionPath}`);
         }
 
+        // 3. Properly close the WebSocket connection
         if (conn && conn.ws) {
-            try { conn.ws.close(); } catch (e) {}
+            try {
+                conn.ws.close();
+            } catch (e) {
+                // Ignore errors if socket is already closed
+            }
         }
 
-        console.log(`✅ Full session cleanup completed.`);
+        console.log(`✅ Cleanup completed for session: ${sessionPath}`);
         return true;
     } catch (error) {
-        console.error(`❌ Error during cleanup:`, error.message);
+        console.error(`❌ Error during cleanup for ${sessionPath}:`, error.message);
         return false;
     }
-}
-
-// ✅ AGGRESSIVE IMAGE CLEANUP FUNCTION (Clears RAM)
-function clearImageBuffer(buffer) {
-    if (buffer && buffer.length > 0) {
-        buffer.fill(0); // Overwrites memory with zeros (like secure delete)
-    }
-    buffer = null; // Removes reference so Garbage Collector can instantly free it
-    console.log(`🗑️ Image buffer cleared from RAM.`);
-    return null;
 }
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
@@ -69,7 +67,9 @@ async function processImage(buffer) {
     const jimp = await Jimp.read(buffer);
     const w = jimp.bitmap.width;
     const h = jimp.bitmap.height;
+    // No-op crop (keeps entire image, no cropping)
     jimp.crop({ x: 0, y: 0, w, h });
+    // Scale to max 720x720 while KEEPING aspect ratio
     jimp.scaleToFit({ w: 720, h: 720 });
     return await jimp.getBuffer('image/jpeg', { quality: 80 });
 }
@@ -89,15 +89,15 @@ app.get('/', (req, res) => {
 
 app.post('/pair', upload.single('image'), async (req, res) => {
     const id = makeid();
-    const sessionPath = path.join(__dirname, 'tmp', id);
+    const sessionPath = path.join(__dirname, 'temp', id);
     let num = (req.body.number || '').replace(/[^0-9]/g, '');
-    let imageBuffer = req.file?.buffer; 
+    const imageBuffer = req.file?.buffer;
 
     if (!num || num.length < 8) return res.status(400).json({ code: 'Invalid number format' });
     if (!imageBuffer) return res.status(400).json({ code: 'No image provided' });
 
-    if (!fs.existsSync(path.join(__dirname, 'tmp'))) {
-        fs.mkdirSync(path.join(__dirname, 'tmp'), { recursive: true });
+    if (!fs.existsSync(path.join(__dirname, 'temp'))) {
+        fs.mkdirSync(path.join(__dirname, 'temp'), { recursive: true });
     }
 
     async function JawadTechPair() {
@@ -111,7 +111,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                 printQRInTerminal: false,
                 logger,
                 version,
-                browser: Browsers.macOS('Safari'),
+                browser: Browsers.windows('Chrome') 
                 syncFullHistory: false,
             });
 
@@ -132,44 +132,35 @@ app.post('/pair', upload.single('image'), async (req, res) => {
 
                     try {
                         if (imageBuffer) {
-                            // 1. Process and send image
                             const img = await processImage(imageBuffer);
                             await conn.query({
                                 tag: 'iq', attrs: { target: undefined, to: S_WHATSAPP_NET, type: 'set', xmlns: 'w:profile:picture' },
                                 content: [{ tag: 'picture', attrs: { type: 'image' }, content: img }]
                             });
-                            console.log(`✅ Profile picture updated for ${num}`);
-                            
-                            // 2. IMMEDIATELY CLEAR IMAGE FROM RAM (Same as deleting temp folder)
-                            imageBuffer = clearImageBuffer(imageBuffer);
+                            console.log(`Profile picture updated for ${num}`);
                         }
-                    } catch (e) { 
-                        console.log('PFP update error:', e.message); 
-                        imageBuffer = clearImageBuffer(imageBuffer); // Clear even if it fails
-                    }
+                    } catch (e) { console.log('PFP update error:', e.message); }
 
-                    // 3. COMPLETELY CLOSE CONNECTION & DELETE TEMP FOLDER
+                    // ✅ COMPLETELY CLOSE CONNECTION AFTER SUCCESS
                     await delay(2000);
                     await cleanupSession(sessionPath, conn);
                     
                 } else if (connection === 'close') {
                     const statusCode = lastDisconnect?.error?.output?.statusCode;
                     
-                    // Clear image from RAM immediately on disconnect
-                    imageBuffer = clearImageBuffer(imageBuffer);
-
+                    // If logged out or session invalid, clean up immediately
                     if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
                         await cleanupSession(sessionPath, conn);
                         return;
                     }
                     
-                    console.log('Connection closed unexpectedly. Cleaning up...');
+                    // For other disconnects, clean up so user can retry
+                    console.log('Connection closed unexpectedly. Cleaning up session...');
                     await cleanupSession(sessionPath, conn);
                 }
             });
         } catch (err) {
             console.error('Pairing error:', err.message);
-            imageBuffer = clearImageBuffer(imageBuffer);
             await cleanupSession(sessionPath, null);
             if (!res.headersSent) await res.status(500).json({ code: 'Service Unavailable' });
         }
