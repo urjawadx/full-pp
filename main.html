@@ -14,20 +14,16 @@
     .card { width: 100%; max-width: 520px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 28px; padding: 48px 36px; box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.1); position: relative; overflow: hidden; animation: slideIn 0.5s ease; }
     @keyframes slideIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
     .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #059669, #34d399, #10b981); }
-    .header { text-align: center; margin-bottom: 24px; }
+    .header { text-align: center; margin-bottom: 32px; }
     .logo-container { width: 88px; height: 88px; margin: 0 auto 20px; background: #ecfdf5; border-radius: 24px; display: grid; place-items: center; }
     .logo-icon { width: 48px; height: 48px; background: #059669; border-radius: 14px; display: grid; place-items: center; color: white; }
     .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; margin-bottom: 6px; }
     .subtitle { font-size: 15px; color: #6b7280; font-weight: 400; }
     
     /* Info Boxes */
-    .info-box { border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; }
+    .info-box { border-radius: 16px; padding: 16px 18px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; }
     .info-box i { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
     .info-box strong { display: block; margin-bottom: 3px; font-size: 14px; }
-    
-    .info-green { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
-    .info-green i { color: #059669; }
-    .info-green p { color: #047857; }
     
     .info-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
     .info-amber i { color: #d97706; }
@@ -102,24 +98,6 @@
         <p class="subtitle">Pair & Set Profile Picture</p>
       </div>
 
-      <!-- Quick Setup Info -->
-      <div class="info-box info-green">
-        <i class="fas fa-bolt"></i>
-        <div class="info-box-text">
-          <strong>Quick Setup</strong>
-          <p>Enter your number and upload an image. Get a pairing code instantly — no QR scan needed!</p>
-        </div>
-      </div>
-
-      <!-- Disclaimer / Legal Info -->
-      <div class="info-box info-amber">
-        <i class="fas fa-exclamation-triangle"></i>
-        <div class="info-box-text">
-          <strong>Educational Purpose Only</strong>
-          <p>This tool is for educational purposes only. Not affiliated with WhatsApp or Meta. We are not responsible for bans or misuse. Session data is permanently deleted after pairing. Use at your own risk.</p>
-        </div>
-      </div>
-
       <form id="pairForm">
         <div class="form-group">
           <label class="label">WhatsApp Number</label>
@@ -161,6 +139,15 @@
           <i class="fas fa-copy"></i> Copy Code
         </button>
       </form>
+
+      <!-- Disclaimer moved to the bottom -->
+      <div class="info-box info-amber">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div class="info-box-text">
+          <strong>Disclaimer</strong>
+          <p>I am not responsible for anything. This project is created strictly for educational and research purposes only. Any misuse of this tool for unauthorized activities, spamming, or violating WhatsApp's Terms of Service is entirely the user's responsibility. Use it at your own risk.</p>
+        </div>
+      </div>
 
       <div class="footer">
         <p class="footer-text">© 2026 Full PP • Powered by Baileys</p>
