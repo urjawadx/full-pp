@@ -1,1148 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Full PP – High Quality WhatsApp Profile Pictures</title>
-<meta name="description" content="Set your WhatsApp profile picture in full quality. Educational tool powered by Baileys." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #ffffff;
-    --surface: #f9fafb;
-    --primary: #059669;
-    --primary-hover: #047857;
-    --primary-light: #ecfdf5;
-    --text-main: #111827;
-    --text-muted: #6b7280;
-    --border: #e5e7eb;
-    --danger: #dc2626;
-    --danger-light: #fef2f2;
-    --danger-border: #fecaca;
-    --warning: #d97706;
-    --warning-light: #fffbeb;
-    --warning-border: #fde68a;
-    --radius: 20px;
-    --radius-sm: 12px;
-    --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.1);
-    --shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.06);
-    --font-display: 'Plus Jakarta Sans', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Full PP | Pair & Set Profile Picture</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-  body {
-    font-family: var(--font-body);
-    background: var(--bg);
-    color: var(--text-main);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #111827;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-  .bg-grid {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100vh;
-    background-image: 
-      linear-gradient(to right, #f3f4f6 1px, transparent 1px),
-      linear-gradient(to bottom, #f3f4f6 1px, transparent 1px);
-    background-size: 48px 48px;
-    z-index: -1;
-    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
-    pointer-events: none;
-  }
+    .bg-grid {
+      position: fixed; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+        linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 0;
+      mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+      pointer-events: none;
+    }
 
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .container {
+      position: relative; z-index: 10;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
 
-  /* NAV */
-  nav {
-    position: sticky;
-    top: 0;
-    background: rgba(255,255,255,0.9);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    z-index: 100;
-  }
-  nav .wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 80px;
-  }
-  .logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 24px;
-    color: var(--text-main);
-    display: flex; align-items: center; gap: 12px;
-    text-decoration: none;
-  }
-  .logo-icon {
-    width: 36px; height: 36px;
-    background: var(--primary);
-    border-radius: 10px;
-    display: grid; place-items: center;
-    color: white;
-  }
-  .nav-links { display: flex; gap: 36px; font-size: 15px; font-weight: 500; color: var(--text-muted); }
-  .nav-links a { text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--primary); }
-  .nav-cta {
-    background: var(--text-main);
-    color: white;
-    padding: 12px 24px;
-    border-radius: 99px;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-  .nav-cta:hover { background: #000; transform: translateY(-1px); }
-  @media(max-width: 860px) { .nav-links { display: none; } }
+    .card {
+      width: 100%; max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 28px;
+      padding: 48px 36px;
+      box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.1);
+      position: relative; overflow: hidden;
+      animation: slideIn 0.5s ease;
+    }
 
-  /* HERO */
-  .hero {
-    text-align: center;
-    padding: 100px 0 80px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .edu-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--warning-light);
-    border: 1px solid var(--warning-border);
-    color: var(--warning);
-    padding: 8px 18px;
-    border-radius: 99px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 28px;
-  }
-  h1 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(48px, 6vw, 76px);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--text-main);
-    margin-bottom: 28px;
-  }
-  .hero p {
-    font-size: 20px;
-    color: var(--text-muted);
-    max-width: 620px;
-    margin: 0 auto 48px;
-    line-height: 1.6;
-  }
-  .hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 48px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-  .stat { text-align: center; }
-  .stat b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--text-main); }
-  .stat span { font-size: 13px; color: var(--text-muted); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  /* TOOL CARD */
-  .tool-section { padding: 40px 0 100px; }
-  .tool-container {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    box-shadow: var(--shadow);
-    padding: 56px;
-    max-width: 1040px;
-    margin: 0 auto;
-    position: relative;
-    overflow: hidden;
-  }
-  .tool-container::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--primary), #34d399, #10b981);
-  }
-  .tool-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 64px;
-    text-align: left;
-    align-items: start;
-  }
-  @media(max-width: 900px) {
-    .tool-container { padding: 36px 24px; }
-    .tool-grid { grid-template-columns: 1fr; gap: 40px; }
-  }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #059669, #34d399, #10b981);
+    }
 
-  .form-label {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 15px;
-    margin-bottom: 12px;
-    color: var(--text-main);
-  }
-  .input-wrapper { margin-bottom: 28px; }
-  .field {
-    width: 100%;
-    padding: 18px 20px;
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    font-size: 16px;
-    font-family: var(--font-body);
-    color: var(--text-main);
-    transition: all 0.2s;
-  }
-  .field:focus {
-    background: #fff;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
-  }
-  .field::placeholder { color: #9ca3af; }
-  .input-hint { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+    .header { text-align: center; margin-bottom: 32px; }
 
-  .dropzone {
-    border: 2px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 40px 24px;
-    text-align: center;
-    cursor: pointer;
-    background: var(--surface);
-    transition: all 0.25s;
-    position: relative;
-  }
-  .dropzone:hover, .dropzone.active {
-    border-color: var(--primary);
-    background: var(--primary-light);
-    transform: translateY(-2px);
-  }
-  .dropzone input {
-    position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer;
-  }
-  .dz-icon { width: 56px; height: 56px; color: var(--text-muted); margin-bottom: 16px; }
-  .dz-title { font-weight: 700; color: var(--text-main); font-size: 16px; margin-bottom: 6px; font-family: var(--font-display); }
-  .dz-sub { font-size: 13px; color: var(--text-muted); }
+    .logo-container {
+      width: 88px; height: 88px; margin: 0 auto 20px;
+      background: #ecfdf5;
+      border-radius: 24px; display: grid; place-items: center;
+    }
 
-  .preview-area {
-    margin-top: 20px;
-    position: relative;
-    display: none;
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .preview-img { width: 100%; height: 240px; object-fit: cover; display: block; }
-  .remove-btn {
-    position: absolute; top: 12px; right: 12px;
-    background: rgba(0,0,0,0.75); color: white;
-    border: none; border-radius: 50%; width: 36px; height: 36px;
-    cursor: pointer; display: grid; place-items: center;
-    font-size: 18px;
-    transition: transform 0.2s;
-  }
-  .remove-btn:hover { transform: scale(1.1); }
+    .logo-icon {
+      width: 48px; height: 48px;
+      background: #059669; border-radius: 14px;
+      display: grid; place-items: center; color: white;
+    }
 
-  .btn-primary {
-    width: 100%;
-    padding: 20px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 17px;
-    background: var(--text-main);
-    color: white;
-    border: none;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex; justify-content: center; align-items: center; gap: 10px;
-    margin-top: 8px;
-  }
-  .btn-primary:hover:not(:disabled) {
-    background: #000;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px -6px rgba(0,0,0,0.25);
-  }
-  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px; font-weight: 800; letter-spacing: -0.03em;
+      color: #111827; margin-bottom: 6px;
+    }
 
-  .result-panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 36px;
-    position: sticky;
-    top: 100px;
-  }
-  .result-panel h3 {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 24px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .step-list { list-style: none; }
-  .step-list li {
-    display: flex; gap: 16px; margin-bottom: 20px; font-size: 15px; color: var(--text-muted);
-    line-height: 1.5;
-  }
-  .step-num {
-    width: 32px; height: 32px; background: #fff; border: 1.5px solid var(--border);
-    border-radius: 50%; display: grid; place-items: center;
-    font-size: 13px; font-weight: 700; color: var(--text-main); flex-shrink: 0;
-    font-family: var(--font-display);
-  }
-  .step-list li strong { color: var(--text-main); font-weight: 600; }
+    .subtitle { font-size: 15px; color: #6b7280; font-weight: 400; }
 
-  .code-display {
-    font-family: 'Courier New', monospace;
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    color: var(--primary);
-    margin: 16px 0;
-    padding: 20px;
-    background: #fff;
-    border: 2px dashed var(--primary);
-    border-radius: var(--radius-sm);
-    text-align: center;
-    animation: fadeIn 0.4s ease;
-  }
-  .status-msg { font-size: 14px; font-weight: 500; min-height: 20px; margin-top: 12px; }
-  .status-msg.error { color: var(--danger); }
-  .status-msg.success { color: var(--primary); }
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
 
-  .btn-copy {
-    width: 100%;
-    padding: 14px;
-    background: #fff;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: var(--font-body);
-    color: var(--text-main);
-  }
-  .btn-copy:hover { border-color: var(--text-main); }
+    .info-box i { color: #059669; font-size: 18px; margin-top: 2px; }
+    .info-box-text strong { display: block; margin-bottom: 3px; font-size: 14px; color: #111827; }
+    .info-box-text p { font-size: 13px; color: #6b7280; line-height: 1.5; }
 
-  /* SECTIONS */
-  .section { padding: 100px 0; }
-  .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .section-header { text-align: center; margin-bottom: 64px; max-width: 680px; margin-left: auto; margin-right: auto; }
-  .section-header h2 {
-    font-family: var(--font-display);
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 800;
-    margin-bottom: 16px;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-  }
-  .section-header p { color: var(--text-muted); font-size: 18px; line-height: 1.6; }
+    .form-group { margin-bottom: 22px; }
 
-  /* DISCLAIMER BANNER */
-  .disclaimer-banner {
-    background: var(--danger-light);
-    border: 1.5px solid var(--danger-border);
-    border-radius: var(--radius);
-    padding: 32px 36px;
-    margin-bottom: 64px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-  }
-  .disclaimer-banner .icon {
-    width: 48px; height: 48px; min-width: 48px;
-    background: var(--danger);
-    color: white;
-    border-radius: 12px;
-    display: grid; place-items: center;
-  }
-  .disclaimer-banner h3 {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 700;
-    color: #991b1b;
-    margin-bottom: 8px;
-  }
-  .disclaimer-banner p {
-    font-size: 15px;
-    color: #7f1d1d;
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-  .disclaimer-banner strong { color: #991b1b; }
-  @media(max-width: 640px) {
-    .disclaimer-banner { flex-direction: column; padding: 24px; }
-  }
+    .label {
+      display: block; margin-bottom: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 14px; color: #111827;
+    }
 
-  /* FEATURES */
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-  }
-  .f-card {
-    padding: 36px;
-    border-radius: var(--radius);
-    background: #fff;
-    border: 1px solid var(--border);
-    transition: all 0.3s;
-  }
-  .f-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow-sm); }
-  .f-icon {
-    width: 52px; height: 52px;
-    background: var(--primary-light);
-    color: var(--primary);
-    border-radius: 14px;
-    display: grid; place-items: center;
-    margin-bottom: 24px;
-  }
-  .f-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-bottom: 10px; }
-  .f-card p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+    .input-wrapper { position: relative; }
 
-  /* FAQ */
-  .faq-list { max-width: 820px; margin: 0 auto; }
-  .faq-item {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    margin-bottom: 14px;
-    overflow: hidden;
-    transition: all 0.2s;
-  }
-  .faq-item:hover { border-color: #d1d5db; }
-  .faq-item.open { border-color: var(--primary); box-shadow: var(--shadow-sm); }
-  .faq-q {
-    width: 100%;
-    padding: 24px 28px;
-    background: none;
-    border: none;
-    text-align: left;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    color: var(--text-main);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .faq-q::after {
-    content: '+';
-    font-size: 26px;
-    color: var(--primary);
-    font-weight: 400;
-    transition: transform 0.25s;
-    flex-shrink: 0;
-    line-height: 1;
-  }
-  .faq-item.open .faq-q::after { transform: rotate(45deg); }
-  .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease, padding 0.35s ease;
-    padding: 0 28px;
-    color: var(--text-muted);
-    font-size: 15px;
-    line-height: 1.7;
-  }
-  .faq-item.open .faq-a {
-    max-height: 400px;
-    padding: 0 28px 24px;
-  }
-  .faq-a strong { color: var(--text-main); }
+    .input-icon {
+      position: absolute; left: 18px; top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af; font-size: 16px; transition: color 0.3s;
+    }
 
-  /* INFO CARDS */
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    margin-bottom: 28px;
-  }
-  @media(max-width: 800px) { .info-grid { grid-template-columns: 1fr; } }
-  .info-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 40px;
-  }
-  .info-card h3 {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .info-card h3 .icon {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    display: grid; place-items: center;
-    flex-shrink: 0;
-  }
-  .info-card p, .info-card li {
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    margin-bottom: 12px;
-  }
-  .info-card ul { padding-left: 20px; margin-bottom: 16px; }
-  .info-card li::marker { color: var(--primary); }
-  .info-card strong { color: var(--text-main); }
-  .info-card .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; display: block; }
+    .input {
+      width: 100%; padding: 16px 18px 16px 50px;
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      color: #111827; font-size: 16px;
+      font-family: inherit; transition: all 0.3s ease;
+    }
 
-  .disclaimer-card {
-    background: var(--danger-light);
-    border: 1.5px solid var(--danger-border);
-    border-radius: var(--radius);
-    padding: 40px;
-    margin-bottom: 28px;
-  }
-  .disclaimer-card h3 {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    color: #991b1b;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .disclaimer-card h3 .icon {
-    width: 40px; height: 40px;
-    background: var(--danger);
-    color: white;
-    border-radius: 10px;
-    display: grid; place-items: center;
-    flex-shrink: 0;
-  }
-  .disclaimer-card p, .disclaimer-card li {
-    font-size: 15px;
-    color: #7f1d1d;
-    line-height: 1.7;
-    margin-bottom: 12px;
-  }
-  .disclaimer-card ul { padding-left: 20px; margin-bottom: 16px; }
-  .disclaimer-card li::marker { color: var(--danger); }
-  .disclaimer-card strong { color: #991b1b; }
-  .disclaimer-card .final-note {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--danger-border);
-    font-weight: 600;
-  }
+    .input:focus {
+      outline: none; border-color: #059669;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+    }
 
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 80px 0 40px;
-    background: var(--surface);
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 48px;
-    margin-bottom: 48px;
-  }
-  @media(max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
-  .footer-col h4 {
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: var(--text-main);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .footer-col a {
-    display: block;
-    font-size: 15px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-col a:hover { color: var(--primary); }
-  .footer-bottom {
-    border-top: 1px solid var(--border);
-    padding-top: 28px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 14px;
-    color: var(--text-muted);
-  }
-  .footer-logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 22px;
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .footer-desc { font-size: 15px; color: var(--text-muted); max-width: 360px; line-height: 1.6; }
+    .input:focus + .input-icon { color: #059669; }
+    .input::placeholder { color: #9ca3af; }
 
-  /* TOAST */
-  .toast {
-    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(120px);
-    background: var(--text-main); color: white;
-    padding: 14px 28px; border-radius: 99px;
-    font-size: 14px; font-weight: 600;
-    box-shadow: 0 12px 30px -5px rgba(0,0,0,0.25);
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s;
-    opacity: 0; z-index: 1000;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .hint {
+      font-size: 12px; color: #6b7280;
+      margin-top: 7px; display: flex; align-items: center; gap: 5px;
+    }
+    .hint i { font-size: 11px; }
 
-  .spinner {
-    width: 22px; height: 22px; border: 2.5px solid rgba(255,255,255,0.3);
-    border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-</style>
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed #d1d5db;
+      border-radius: 16px; padding: 28px 20px;
+      text-align: center; cursor: pointer;
+      background: #f9fafb; transition: all 0.25s;
+      position: relative;
+    }
+    .dropzone:hover, .dropzone.active {
+      border-color: #059669; background: #ecfdf5;
+    }
+    .dropzone input {
+      position: absolute; width: 100%; height: 100%;
+      top: 0; left: 0; opacity: 0; cursor: pointer;
+    }
+    .dz-icon { width: 40px; height: 40px; color: #9ca3af; margin-bottom: 10px; }
+    .dz-title { font-weight: 700; color: #111827; font-size: 14px; margin-bottom: 3px; }
+    .dz-sub { font-size: 12px; color: #6b7280; }
+
+    .preview-area {
+      margin-top: 14px; position: relative;
+      display: none; border-radius: 12px;
+      overflow: hidden; border: 1px solid #e5e7eb;
+    }
+    .preview-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .remove-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(0,0,0,0.7); color: white;
+      border: none; border-radius: 50%;
+      width: 30px; height: 30px;
+      cursor: pointer; display: grid; place-items: center;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%; padding: 17px;
+      border: none; border-radius: 14px;
+      font-size: 16px; font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer; transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+
+    .btn-generate {
+      background: #111827; color: white;
+      box-shadow: 0 8px 24px -6px rgba(0,0,0,0.2);
+      margin-bottom: 16px;
+    }
+    .btn-generate:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -6px rgba(0,0,0,0.3);
+      background: #000;
+    }
+    .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-copy {
+      background: #f9fafb; color: #111827;
+      border: 1.5px solid #e5e7eb;
+      display: none;
+    }
+    .btn-copy:hover { background: #f3f4f6; transform: translateY(-1px); }
+
+    .loading { display: none; text-align: center; margin: 20px 0; }
+
+    .spinner {
+      width: 44px; height: 44px;
+      border: 4px solid rgba(5, 150, 105, 0.15);
+      border-radius: 50%; border-top-color: #059669;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text { color: #6b7280; font-size: 14px; }
+
+    /* Code Box */
+    .code-box {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 14px;
+      min-height: 72px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .code-box.has-code {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+    .code-box.has-error {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .code-placeholder { color: #9ca3af; font-size: 13px; }
+
+    .code-value {
+      font-size: 32px; font-weight: 800;
+      letter-spacing: 4px; color: #059669;
+      font-family: 'Courier New', monospace;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .code-value i { font-size: 22px; }
+
+    .error-value {
+      color: #ef4444; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .footer {
+      text-align: center; margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .footer-text { font-size: 12px; color: #9ca3af; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(150px);
+      background: #059669; color: white;
+      padding: 14px 26px; border-radius: 50px;
+      font-weight: 600; font-size: 14px;
+      box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      z-index: 1000; opacity: 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.error { background: #ef4444; }
+
+    @media (max-width: 580px) {
+      .card { padding: 36px 22px; border-radius: 22px; }
+      .title { font-size: 24px; }
+      .logo-container { width: 72px; height: 72px; border-radius: 20px; }
+      .logo-icon { width: 40px; height: 40px; border-radius: 12px; }
+      .code-value { font-size: 26px; letter-spacing: 3px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
 
-<div class="bg-grid"></div>
-
-<nav>
-  <div class="wrap">
-    <a href="#" class="logo">
-      <div class="logo-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <i class="fas fa-camera" style="font-size:20px;"></i>
+          </div>
+        </div>
+        <h1 class="title">Full PP</h1>
+        <p class="subtitle">Pair & Set Profile Picture</p>
       </div>
-      FullPP
-    </a>
-    <div class="nav-links">
-      <a href="#tool">Tool</a>
-      <a href="#features">Features</a>
-      <a href="#faq">FAQ</a>
-      <a href="#legal">Legal</a>
-    </div>
-    <a href="#tool" class="nav-cta">Get Started</a>
-  </div>
-</nav>
 
-<!-- HERO -->
-<header class="hero wrap">
-  <div class="edu-badge">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    Educational Purpose Only
-  </div>
-  <h1>High-quality profile pictures.<br><span style="color:var(--primary)">Without the crop.</span></h1>
-  <p>A free, privacy-focused web tool to set your WhatsApp avatar in full resolution. Upload once, pair instantly, and enjoy a crisp profile picture on every device.</p>
-  
-  <div class="hero-stats">
-    <div class="stat"><b>8-digit</b><span>Pairing Code</span></div>
-    <div class="stat"><b>10 MB</b><span>Image Limit</span></div>
-    <div class="stat"><b>0</b><span>Data Stored</span></div>
-    <div class="stat"><b>100%</b><span>Free to Use</span></div>
-  </div>
-</header>
+      <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <div class="info-box-text">
+          <strong>Quick Setup</strong>
+          <p>Enter your number and upload an image. Get a pairing code instantly — no QR scan needed!</p>
+        </div>
+      </div>
 
-<!-- TOOL -->
-<section class="tool-section" id="tool">
-  <div class="wrap">
-    <div class="tool-container">
-      <div class="tool-grid">
-        
-        <!-- LEFT: Form -->
-        <div>
-          <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:8px;font-weight:800;letter-spacing:-0.02em">Pairing Setup</h2>
-          <p style="color:var(--text-muted);font-size:15px;margin-bottom:32px">Enter your details below to generate a secure pairing code.</p>
-          
+      <form id="pairForm">
+        <div class="form-group">
+          <label class="label">WhatsApp Number</label>
           <div class="input-wrapper">
-            <label class="form-label" for="number">WhatsApp Number</label>
-            <input type="tel" id="number" class="field" placeholder="e.g. 923001234567" autocomplete="tel" inputmode="numeric">
-            <p class="input-hint">Include country code. No spaces, no + sign, no dashes.</p>
+            <input type="tel" id="phoneNumber" class="input" placeholder="92342758xxxxx" pattern="[0-9]+" required>
+            <i class="fas fa-phone input-icon"></i>
           </div>
-
-          <div class="input-wrapper">
-            <label class="form-label">Profile Image</label>
-            <div class="dropzone" id="dropzone">
-              <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
-              <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              <div class="dz-title">Click to upload or drop an image</div>
-              <div class="dz-sub">JPG, PNG or WEBP — Max 10 MB</div>
-            </div>
-            
-            <div class="preview-area" id="previewArea">
-              <img id="previewImg" class="preview-img" src="" alt="Preview">
-              <button type="button" class="remove-btn" id="removeBtn" title="Remove image">✕</button>
-            </div>
-          </div>
-
-          <button type="button" id="goBtn" class="btn-primary">
-            <span id="goLabel">Generate Pairing Code</span>
-          </button>
-          <div id="statusMsg" class="status-msg"></div>
+          <div class="hint"><i class="fas fa-lightbulb"></i> Include country code. No spaces or + sign.</div>
         </div>
 
-        <!-- RIGHT: Instructions / Result -->
-        <div class="result-panel">
-          <div id="instructions">
-            <h3>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              How to use
-            </h3>
-            <ul class="step-list">
-              <li><span class="step-num">1</span><div><strong>Enter your number</strong><br>Use the WhatsApp number you want to link, with country code.</div></li>
-              <li><span class="step-num">2</span><div><strong>Upload your picture</strong><br>Choose any image. It will be resized to fit WhatsApp automatically.</div></li>
-              <li><span class="step-num">3</span><div><strong>Click generate</strong><br>You'll receive an 8-digit pairing code below.</div></li>
-              <li><span class="step-num">4</span><div><strong>Open WhatsApp</strong><br>Go to <strong>Linked Devices → Link with Phone Number</strong> and enter the code.</div></li>
-            </ul>
+        <div class="form-group">
+          <label class="label">Profile Image</label>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
+            <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <div class="dz-title">Click to upload or drop image</div>
+            <div class="dz-sub">JPG, PNG or WEBP — Max 10 MB</div>
           </div>
-
-          <div id="resultCode" style="display:none">
-            <h3>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              Your Code
-            </h3>
-            <p style="font-size:14px;color:var(--text-muted);margin-bottom:8px">Enter this 8-digit code in WhatsApp immediately. It expires quickly.</p>
-            <div class="code-display" id="codeText">--------</div>
-            <button type="button" id="copyBtn" class="btn-copy">Copy Code</button>
+          <div class="preview-area" id="previewArea">
+            <img id="previewImg" class="preview-img" src="" alt="Preview">
+            <button type="button" class="remove-btn" id="removeBtn">✕</button>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- DISCLAIMER BANNER -->
-    <div class="disclaimer-banner" style="margin-top:40px">
-      <div class="icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      </div>
-      <div>
-        <h3>Important Disclaimer</h3>
-        <p>This tool is provided <strong>strictly for educational purposes</strong> to demonstrate WhatsApp Web API capabilities. It is <strong>not affiliated with, endorsed by, or connected to WhatsApp Inc.</strong></p>
-        <p><strong>We are not responsible for any account bans, temporary restrictions, permanent suspensions, or limitations</strong> imposed by WhatsApp as a result of using this or any similar third-party tool. Use entirely at your own risk.</p>
+        <button type="submit" class="btn btn-generate" id="generateBtn">
+          <i class="fas fa-key"></i> Generate Pairing Code
+        </button>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p class="loading-text">Generating your pair code...</p>
+        </div>
+
+        <div class="code-box" id="codeBox">
+          <div class="code-placeholder">Your pairing code will appear here</div>
+        </div>
+
+        <button type="button" class="btn btn-copy" id="copyBtn">
+          <i class="fas fa-copy"></i> Copy Code
+        </button>
+      </form>
+
+      <div class="footer">
+        <p class="footer-text">© 2026 Full PP • Educational Purpose Only</p>
       </div>
     </div>
   </div>
-</section>
 
-<!-- FEATURES -->
-<section class="section section-alt" id="features">
-  <div class="wrap">
-    <div class="section-header">
-      <h2>Built for quality & privacy</h2>
-      <p>Everything you need to set a crisp profile picture — nothing you don't.</p>
-    </div>
-    
-    <div class="feature-grid">
-      <div class="f-card">
-        <div class="f-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </div>
-        <h3>Full Resolution</h3>
-        <p>Images are processed at 720×720 with high JPEG quality, giving you the sharpest avatar WhatsApp allows.</p>
-      </div>
-      
-      <div class="f-card">
-        <div class="f-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3>No Data Stored</h3>
-        <p>Your number, image, and session files are held in memory only and permanently deleted the moment pairing completes.</p>
-      </div>
-      
-      <div class="f-card">
-        <div class="f-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <h3>Instant Pairing</h3>
-        <p>Forget QR codes. Get an 8-digit pairing code in seconds and enter it directly on your phone.</p>
-      </div>
-
-      <div class="f-card">
-        <div class="f-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <h3>Powered by Baileys</h3>
-        <p>Built on the open-source Baileys library — a trusted, community-maintained WhatsApp Web API implementation.</p>
-      </div>
-
-      <div class="f-card">
-        <div class="f-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>Private by Design</h3>
-        <p>No tracking, no analytics, no cookies. We don't even log IP addresses. Your session is yours alone.</p>
-      </div>
-
-      <div class="f-card">
-        <div class="f-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        </div>
-        <h3>Works Everywhere</h3>
-        <p>Android, iPhone, tablet, or desktop — the interface is built mobile-first and works on any modern browser.</p>
-      </div>
-    </div>
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span>Code copied successfully!</span>
   </div>
-</section>
 
-<!-- FAQ -->
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="section-header">
-      <h2>Frequently Asked Questions</h2>
-      <p>Clear answers to the most common questions about Full PP.</p>
-    </div>
+  <script>
+    const phoneInput = document.getElementById('phoneNumber');
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewArea = document.getElementById('previewArea');
+    const previewImg = document.getElementById('previewImg');
+    const removeBtn = document.getElementById('removeBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const loading = document.getElementById('loading');
+    const codeBox = document.getElementById('codeBox');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    const form = document.getElementById('pairForm');
 
-    <div class="faq-list">
-      <div class="faq-item">
-        <button type="button" class="faq-q">What is Full PP?</button>
-        <div class="faq-a"><p>Full PP is a free, educational web tool that lets you set a high-quality WhatsApp profile picture without the usual cropping. You enter your number, upload an image, and receive a pairing code to link your account temporarily.</p></div>
-      </div>
+    let currentCode = null;
+    let currentFile = null;
 
-      <div class="faq-item">
-        <button type="button" class="faq-q">How does the pairing code work?</button>
-        <div class="faq-a"><p>When you submit your number, our server uses the <strong>Baileys library</strong> to generate an 8-digit code. You enter this code in WhatsApp under <strong>Linked Devices → Link with Phone Number</strong>. Once linked, your profile picture is updated and the session is immediately destroyed.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">Is my data saved or stored anywhere?</button>
-        <div class="faq-a"><p><strong>No.</strong> We do not save your phone number, images, pairing codes, or session files to any database or disk. Your image is held in temporary server memory only for the duration of the request, and all Baileys session files are deleted the moment pairing completes. We do not log IP addresses or use any analytics.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">What is Baileys and why is it used?</button>
-        <div class="faq-a"><p><strong>Baileys</strong> is a popular open-source TypeScript library that implements the WhatsApp Web API. It allows secure, multi-device pairing without requiring the official WhatsApp app to stay online. It is widely trusted by developers and powers thousands of legitimate WhatsApp automation tools.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">Can I get banned for using this?</button>
-        <div class="faq-a"><p>WhatsApp's Terms of Service do not officially allow third-party tools. While Full PP uses the same protocol as WhatsApp Web, <strong>any use of unofficial tools carries a small risk</strong>. <strong>We are not responsible for any account restrictions, bans, or limitations</strong> that may occur. Use at your own discretion.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">What image formats and sizes are supported?</button>
-        <div class="faq-a"><p>We accept <strong>JPG, PNG, and WEBP</strong> files up to <strong>10 MB</strong>. Square images work best, but any aspect ratio is automatically cropped and scaled to 720×720 for optimal WhatsApp compatibility.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">The code isn't working — what should I do?</button>
-        <div class="faq-a"><p>Codes expire within 1–2 minutes. Request a new one and enter it immediately. Make sure your number includes the country code with no spaces or + signs. Also ensure your WhatsApp app is updated to the latest version.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">How do I unlink the device later?</button>
-        <div class="faq-a"><p>Open WhatsApp on your phone, go to <strong>Linked Devices</strong>, find the session (usually named "Safari (macOS)" or similar), and tap <strong>Log Out</strong>. This immediately revokes all access.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">Is this service really free?</button>
-        <div class="faq-a"><p>Yes, Full PP is completely free. There are no hidden charges, subscriptions, in-app purchases, or premium tiers.</p></div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-q">Can I use this on someone else's number?</button>
-        <div class="faq-a"><p>Only with their explicit, informed permission. Accessing or modifying someone else's WhatsApp account without consent is a violation of privacy laws and our Terms of Service.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LEGAL -->
-<section class="section section-alt" id="legal">
-  <div class="wrap">
-    <div class="section-header">
-      <h2>Privacy, Terms & Disclaimer</h2>
-      <p>Transparent policies — no hidden clauses. Please read carefully.</p>
-    </div>
-
-    <div class="info-grid">
-      <!-- PRIVACY -->
-      <div class="info-card">
-        <h3>
-          <span class="icon" style="background:var(--primary-light);color:var(--primary)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </span>
-          Privacy Policy
-        </h3>
-        <span class="updated">Last updated: December 2026</span>
-        <p>Full PP is designed with privacy as a core principle. Here is exactly how we handle your information:</p>
-        <ul>
-          <li><strong>No data storage:</strong> We do not save your phone number, uploaded images, or pairing codes to any database or disk.</li>
-          <li><strong>In-memory only:</strong> Your image is held in temporary server memory only for the duration of the request and is destroyed immediately after.</li>
-          <li><strong>No tracking:</strong> We do not use analytics cookies, fingerprinting, or third-party trackers.</li>
-          <li><strong>No logs:</strong> We do not log IP addresses, user agents, or request metadata.</li>
-          <li><strong>No sharing:</strong> Your data is never sold, shared, or transmitted to any third party.</li>
-          <li><strong>Session cleanup:</strong> Temporary Baileys session files are deleted automatically once pairing completes.</li>
-        </ul>
-      </div>
-
-      <!-- TERMS -->
-      <div class="info-card">
-        <h3>
-          <span class="icon" style="background:#eff6ff;color:#2563eb">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </span>
-          Terms of Service
-        </h3>
-        <span class="updated">Last updated: December 2026</span>
-        <p>By accessing Full PP, you agree to the following terms:</p>
-        <ul>
-          <li><strong>Legitimate use only:</strong> You must only use this tool on WhatsApp accounts you own or have explicit permission to manage.</li>
-          <li><strong>No misuse:</strong> You may not use Full PP for spam, harassment, impersonation, or any illegal activity.</li>
-          <li><strong>Age requirement:</strong> You must be at least 13 years old (or the legal age in your country) to use this service.</li>
-          <li><strong>Compliance:</strong> You are responsible for complying with WhatsApp's Terms of Service and your local laws.</li>
-          <li><strong>No warranty:</strong> The service is provided "as is" without guarantees of uptime, accuracy, or results.</li>
-          <li><strong>Right to refuse:</strong> We reserve the right to block any user who violates these terms.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- DISCLAIMER -->
-    <div class="disclaimer-card">
-      <h3>
-        <span class="icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </span>
-        Full Disclaimer & Limitation of Liability
-      </h3>
-      <p><strong>Please read this section carefully before using Full PP. By using this service, you acknowledge and accept all of the following:</strong></p>
-      <ul>
-        <li><strong>Educational purpose only:</strong> This tool is provided strictly for educational and research purposes to demonstrate WhatsApp Web API capabilities. It is <strong>not</strong> intended to violate any platform's Terms of Service.</li>
-        <li><strong>No affiliation:</strong> Full PP is an independent project and is <strong>not affiliated with, endorsed by, sponsored by, or connected to WhatsApp Inc., or any of their subsidiaries</strong>.</li>
-        <li><strong>Use at your own risk:</strong> WhatsApp's Terms of Service prohibit the use of unofficial third-party tools. By using Full PP, you acknowledge that you are doing so voluntarily and at your own risk.</li>
-        <li><strong>No responsibility for bans:</strong> <strong>We are not responsible for any account bans, temporary restrictions, permanent suspensions, shadow bans, or limitations</strong> imposed by WhatsApp or any other party as a result of using this tool.</li>
-        <li><strong>No responsibility for misuse:</strong> We are not liable for any misuse of this service, including but not limited to unauthorized access to other people's accounts, spam, harassment, impersonation, or any illegal activities conducted by users.</li>
-        <li><strong>No responsibility for data loss:</strong> We are not responsible for any loss of chats, contacts, media, or any other data that may occur during or after the pairing process.</li>
-        <li><strong>No responsibility for service availability:</strong> We do not guarantee uptime, availability, or functionality of this service. It may be modified, suspended, or discontinued at any time without notice.</li>
-        <li><strong>Indemnification:</strong> By using Full PP, you agree to indemnify and hold harmless the developers, contributors, and operators from any claims, damages, losses, liabilities, or legal actions arising from your use of the service.</li>
-        <li><strong>Assumption of risk:</strong> You assume full responsibility for any consequences resulting from the use of this tool, including but not limited to account restrictions or legal implications.</li>
-      </ul>
-      <p class="final-note">By using Full PP, you confirm that you have read, understood, and accepted this disclaimer in full. If you do not agree, please do not use this service.</p>
-    </div>
-
-    <!-- TECH STACK -->
-    <div class="info-card">
-      <h3>
-        <span class="icon" style="background:var(--primary-light);color:var(--primary)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </span>
-        Technology Stack
-      </h3>
-      <p>Full PP is built using modern, open-source technology:</p>
-      <ul>
-        <li><strong>Baileys</strong> — An open-source WhatsApp Web API library written in TypeScript. It powers the pairing and messaging functionality. Baileys is maintained by the community and is not affiliated with WhatsApp.</li>
-        <li><strong>Jimp</strong> — A JavaScript image processing library used to crop and resize uploaded images to optimal WhatsApp dimensions (720×720, JPEG quality 80).</li>
-        <li><strong>Node.js + Express</strong> — Server-side runtime for fast, reliable request handling.</li>
-        <li><strong>Multer</strong> — Handles secure in-memory file uploads with a 10 MB size limit.</li>
-      </ul>
-      <p style="margin-top:16px">You can learn more about Baileys on its official GitHub repository: <a href="https://github.com/WhiskeySockets/Baileys" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">github.com/WhiskeySockets/Baileys</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <div class="footer-logo">
-          <div class="logo-icon" style="width:32px;height:32px">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          </div>
-          FullPP
-        </div>
-        <p class="footer-desc">A free, privacy-focused educational tool for setting high-quality WhatsApp profile pictures. Powered by the open-source Baileys library.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="#tool">Pairing Tool</a>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="#legal">Legal</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="#legal">Privacy Policy</a>
-        <a href="#legal">Terms of Service</a>
-        <a href="#legal">Disclaimer</a>
-        <a href="https://github.com/WhiskeySockets/Baileys" target="_blank" rel="noopener">Baileys Library</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Full PP. All rights reserved.</span>
-      <span>Not affiliated with WhatsApp. Educational use only.</span>
-    </div>
-  </div>
-</footer>
-
-<div id="toast" class="toast">Code copied to clipboard!</div>
-
-<script>
-const $ = id => document.getElementById(id);
-const dropzone = $('dropzone');
-const fileInput = $('fileInput');
-const previewArea = $('previewArea');
-const previewImg = $('previewImg');
-const removeBtn = $('removeBtn');
-const goBtn = $('goBtn');
-const goLabel = $('goLabel');
-const instructions = $('instructions');
-const resultCode = $('resultCode');
-const codeText = $('codeText');
-const statusMsg = $('statusMsg');
-let currentFile = null;
-
-// FAQ accordion
-document.querySelectorAll('.faq-item').forEach(item => {
-  item.querySelector('.faq-q').addEventListener('click', () => {
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
-  });
-});
-
-// Drag & Drop
-['dragenter', 'dragover'].forEach(e => {
-  dropzone.addEventListener(e, (ev) => {
-    ev.preventDefault();
-    dropzone.classList.add('active');
-  });
-});
-['dragleave', 'drop'].forEach(e => {
-  dropzone.addEventListener(e, (ev) => {
-    ev.preventDefault();
-    dropzone.classList.remove('active');
-  });
-});
-
-fileInput.addEventListener('change', handleFile);
-dropzone.addEventListener('drop', e => {
-  const dt = e.dataTransfer;
-  const files = dt.files;
-  if(files.length) handleFile({target: {files: files}});
-});
-
-function handleFile(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) { showToast('Please select a valid image file'); return; }
-  if (file.size > 10 * 1024 * 1024) { showToast('Image is too large (Max 10 MB)'); return; }
-  currentFile = file;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    previewImg.src = e.target.result;
-    previewArea.style.display = 'block';
-    dropzone.style.display = 'none';
-    statusMsg.textContent = '';
-    statusMsg.className = 'status-msg';
-  };
-  reader.readAsDataURL(file);
-}
-
-removeBtn.addEventListener('click', () => {
-  currentFile = null;
-  fileInput.value = '';
-  previewArea.style.display = 'none';
-  dropzone.style.display = 'block';
-});
-
-// Main pairing logic — fully compatible with the backend
-goBtn.addEventListener('click', async () => {
-  const number = $('number').value.replace(/[^0-9]/g, '');
-  
-  if (number.length < 8) {
-    showToast('Please enter a valid number with country code');
-    return;
-  }
-  if (!currentFile) {
-    showToast('Please select an image first');
-    return;
-  }
-
-  goBtn.disabled = true;
-  goLabel.innerHTML = '<span class="spinner"></span> Generating code…';
-  statusMsg.textContent = '';
-  statusMsg.className = 'status-msg';
-  instructions.style.display = 'block';
-  resultCode.style.display = 'none';
-
-  try {
-    const formData = new FormData();
-    formData.append('number', number);
-    formData.append('image', currentFile, currentFile.name || 'image.jpg');
-
-    const response = await fetch('/pair', { method: 'POST', body: formData });
-    
-    if (!response.ok) {
-      throw new Error('Server returned ' + response.status);
+    function showToast(message, isError = false) {
+      const toastIcon = toast.querySelector('i');
+      const toastText = toast.querySelector('span');
+      toastIcon.className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+      toastText.textContent = message;
+      toast.className = `toast ${isError ? 'error' : ''} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
     }
-    
-    const data = await response.json();
 
-    // Handle the backend's response format
-    if (data.code && data.code !== 'Service Unavailable' && data.code.length > 3) {
-      // Clean and format the code
-      const cleanCode = data.code.replace(/[^A-Za-z0-9]/g, '');
-      let formatted = cleanCode;
-      if (cleanCode.length === 8) {
-        formatted = cleanCode.slice(0, 4) + '-' + cleanCode.slice(4);
+    function validatePhone(number) {
+      const cleaned = number.replace(/[^\d]/g, '');
+      return cleaned.length >= 10 && cleaned.length <= 15;
+    }
+
+    function showError(message) {
+      codeBox.className = 'code-box has-error';
+      codeBox.innerHTML = `<div class="error-value"><i class="fas fa-exclamation-circle"></i><span>${message}</span></div>`;
+      copyBtn.style.display = 'none';
+    }
+
+    function showCode(code) {
+      currentCode = code;
+      codeBox.className = 'code-box has-code';
+      codeBox.innerHTML = `<div class="code-value"><i class="fas fa-check-circle"></i><span>${code}</span></div>`;
+      copyBtn.style.display = 'flex';
+    }
+
+    function resetCodeBox() {
+      codeBox.className = 'code-box';
+      codeBox.innerHTML = '<div class="code-placeholder">Your pairing code will appear here</div>';
+      copyBtn.style.display = 'none';
+      currentCode = null;
+    }
+
+    // File handling
+    ['dragenter','dragover'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.classList.add('active'); }));
+    ['dragleave','drop'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.classList.remove('active'); }));
+    
+    fileInput.addEventListener('change', handleFile);
+    dropzone.addEventListener('drop', e => { if(e.dataTransfer.files.length) handleFile({target:{files:e.dataTransfer.files}}); });
+
+    function handleFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { showToast('Please select an image', true); return; }
+      if (file.size > 10*1024*1024) { showToast('Max 10 MB allowed', true); return; }
+      currentFile = file;
+      const reader = new FileReader();
+      reader.onload = (ev) => { previewImg.src = ev.target.result; previewArea.style.display = 'block'; dropzone.style.display = 'none'; };
+      reader.readAsDataURL(file);
+    }
+
+    removeBtn.addEventListener('click', () => {
+      currentFile = null; fileInput.value = '';
+      previewArea.style.display = 'none'; dropzone.style.display = 'block';
+    });
+
+    async function generatePairCode(e) {
+      e.preventDefault();
+      const phoneNumber = phoneInput.value.trim();
+      
+      if (!phoneNumber || !validatePhone(phoneNumber)) {
+        showError('Enter a valid number with country code');
+        showToast('Invalid phone number', true); return;
       }
-      displayCode(formatted);
-    } else if (data.code === 'Service Unavailable') {
-      throw new Error('The service is busy right now. Please wait a moment and try again.');
-    } else {
-      throw new Error(data.code || data.error || 'Pairing failed. Please check your number and try again.');
+      if (!currentFile) {
+        showError('Please upload an image first');
+        showToast('Image is required', true); return;
+      }
+
+      generateBtn.style.display = 'none';
+      loading.style.display = 'block';
+      resetCodeBox();
+
+      try {
+        const formData = new FormData();
+        formData.append('number', phoneNumber.replace(/[^\d]/g, ''));
+        formData.append('image', currentFile, currentFile.name || 'image.jpg');
+
+        const response = await fetch('/pair', { method: 'POST', body: formData });
+        if (!response.ok) throw new Error('Network error');
+        
+        const data = await response.json();
+        if (data.code && data.code !== 'Service Unavailable') {
+          const clean = data.code.replace(/[^A-Za-z0-9]/g, '');
+          const formatted = clean.length === 8 ? clean.slice(0,4)+'-'+clean.slice(4) : data.code;
+          showCode(formatted);
+          showToast('Pair code generated!');
+        } else {
+          throw new Error(data.code || 'Service unavailable');
+        }
+      } catch (error) {
+        console.error(error);
+        showError('Failed to generate code. Try again.');
+        showToast('Error generating code', true);
+      } finally {
+        generateBtn.style.display = 'flex';
+        loading.style.display = 'none';
+      }
     }
-  } catch (error) {
-    statusMsg.textContent = error.message || 'Could not reach the server. Please try again.';
-    statusMsg.classList.add('error');
-    goBtn.disabled = false;
-    goLabel.textContent = 'Generate Pairing Code';
-  }
-});
 
-function displayCode(code) {
-  goBtn.disabled = false;
-  goLabel.textContent = 'Generate Pairing Code';
-  codeText.textContent = code;
-  instructions.style.display = 'none';
-  resultCode.style.display = 'block';
-  statusMsg.textContent = 'Code generated successfully. Enter it in WhatsApp now.';
-  statusMsg.classList.add('success');
-  resultCode.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
+    async function copyCode() {
+      if (!currentCode) return;
+      try {
+        await navigator.clipboard.writeText(currentCode.replace(/-/g,''));
+        const orig = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        copyBtn.disabled = true; copyBtn.style.opacity = '0.7';
+        showToast('Code copied!');
+        setTimeout(() => { copyBtn.innerHTML = orig; copyBtn.disabled = false; copyBtn.style.opacity = '1'; }, 2000);
+      } catch { showToast('Copy failed', true); }
+    }
 
-$('copyBtn').addEventListener('click', async () => {
-  const text = codeText.textContent.replace(/[^A-Za-z0-9]/g, '');
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast('Code copied to clipboard!');
-    const btn = $('copyBtn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy Code', 1800);
-  } catch {
-    showToast('Please select and copy the code manually');
-  }
-});
-
-function showToast(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
-}
-</script>
+    form.addEventListener('submit', generatePairCode);
+    copyBtn.addEventListener('click', copyCode);
+    phoneInput.addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d]/g, ''); });
+    phoneInput.addEventListener('focus', () => { if(codeBox.classList.contains('has-error')) resetCodeBox(); });
+  </script>
 </body>
 </html>
