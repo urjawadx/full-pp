@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import baileys, { 
     useMultiFileAuthState, 
     makeCacheableSignalKeyStore 
-} from '@whiskeysockets/baileys';
+} from 'baileys';
 
 const {
     default: makeWASocket,
