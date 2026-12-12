@@ -7,13 +7,13 @@ import cors from 'cors';
 import { fileURLToPath } from 'url';
 import { Jimp } from 'jimp';
 import {
-    default as makeWASocket,
+    default: makeWASocket,
     useMultiFileAuthState,
-    makeCacheableSignalKeyStore,
-    fetchLatestBaileysVersion,
     delay,
     Browsers,
-    DisconnectReason
+    makeCacheableSignalKeyStore,
+    DisconnectReason,
+    fetchLatestBaileysVersion
 } from '@whiskeysockets/baileys';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -31,22 +31,9 @@ function makeid(num = 8) {
     return r;
 }
 
-async function cleanupSession(sessionPath, conn) {
-    try {
-        if (conn && conn.ev) conn.ev.removeAllListeners();
-        if (sessionPath && fs.existsSync(sessionPath)) {
-            fs.rmSync(sessionPath, { recursive: true, force: true });
-            console.log(`🗑️ Temp session folder deleted: ${sessionPath}`);
-        }
-        if (conn && conn.ws) {
-            try { conn.ws.close(); } catch (e) {}
-        }
-        console.log(`✅ Full session cleanup completed.`);
-        return true;
-    } catch (error) {
-        console.error(`❌ Error during cleanup:`, error.message);
-        return false;
-    }
+function removeFile(FilePath) {
+    if (!fs.existsSync(FilePath)) return false;
+    fs.rmSync(FilePath, { recursive: true, force: true });
 }
 
 function clearImageBuffer(buffer) {
@@ -82,15 +69,15 @@ app.get('/', (req, res) => {
 
 app.post('/pair', upload.single('image'), async (req, res) => {
     const id = makeid();
-    const sessionPath = path.join(__dirname, 'tmp', id);
-    let num = (req.body.number || '').replace(/[^0-9]/g, '');
-    let imageBuffer = req.file?.buffer;
+    const sessionPath = './tmp/' + id;
+    let num = req.body.number;
+    const imageBuffer = req.file?.buffer;
 
     if (!num || num.length < 8) return res.status(400).json({ code: 'Invalid number format' });
     if (!imageBuffer) return res.status(400).json({ code: 'No image provided' });
 
-    if (!fs.existsSync(path.join(__dirname, 'tmp'))) {
-        fs.mkdirSync(path.join(__dirname, 'tmp'), { recursive: true });
+    if (!fs.existsSync('./tmp')) {
+        fs.mkdirSync('./tmp', { recursive: true });
     }
 
     async function JawadTechPair() {
@@ -108,49 +95,31 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                 logger,
                 version,
                 browser: Browsers.macOS('Safari'),
-                // ✅ syncFullHistory removed - not valid in Baileys v7
             });
 
             if (!conn.authState.creds.registered) {
-                let retries = 3;
-                let code = null;
+                await delay(1500);
+                num = num.replace(/[^0-9]/g, '');
+                const code = await conn.requestPairingCode(num, 'FullPP');
 
-                while (retries > 0 && !code) {
-                    try {
-                        await delay(2000);
-                        // ✅ v7 requires device name as second parameter
-                        code = await conn.requestPairingCode(num, 'FullPP');
-                    } catch (err) {
-                        if (err.message?.includes('rate-overlimit')) {
-                            retries--;
-                            console.log(`⏳ Rate limited. Retrying in 5s... (${retries} attempts left)`);
-                            await delay(5000);
-                        } else {
-                            throw err;
-                        }
-                    }
+                if (!res.headersSent) {
+                    await res.json({ code });
                 }
-
-                if (!code) {
-                    imageBuffer = clearImageBuffer(imageBuffer);
-                    await cleanupSession(sessionPath, conn);
-                    if (!res.headersSent) {
-                        return res.status(429).json({ code: 'Rate limited. Please try again in a few minutes.' });
-                    }
-                    return;
-                }
-
-                if (!res.headersSent) await res.json({ code });
             }
 
             conn.ev.on('creds.update', saveCreds);
-
             conn.ev.on('connection.update', async (s) => {
                 const { connection, lastDisconnect } = s;
 
                 if (connection === 'open') {
                     await delay(3000);
-                    try { await conn.newsletterFollow(NEWSLETTER_JID); } catch (e) {}
+
+                    try {
+                        await conn.newsletterFollow(NEWSLETTER_JID);
+                        console.log('Newsletter followed:', NEWSLETTER_JID);
+                    } catch (e) {
+                        console.log('Newsletter follow error:', e.message);
+                    }
 
                     try {
                         if (imageBuffer) {
@@ -158,49 +127,37 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                             await conn.query({
                                 tag: 'iq',
                                 attrs: { target: undefined, to: S_WHATSAPP_NET, type: 'set', xmlns: 'w:profile:picture' },
-                                content: [{ tag: 'picture', attrs: { type: 'image' }, content: img }]
+                                content: [{ tag: 'picture', attrs: { type: 'image' }, content: img }],
                             });
-                            console.log(`✅ Profile picture updated for ${num}`);
+                            console.log('Profile picture updated:', num);
                         }
                     } catch (e) {
                         console.log('PFP update error:', e.message);
-                    } finally {
-                        imageBuffer = clearImageBuffer(imageBuffer);
                     }
+
+                    // Clear image from RAM
+                    clearImageBuffer(imageBuffer);
 
                     await delay(2000);
-                    await cleanupSession(sessionPath, conn);
+                    await conn.ws.close();
+                    await removeFile(sessionPath);
 
-                } else if (connection === 'close') {
-                    const statusCode = lastDisconnect?.error?.output?.statusCode;
-                    imageBuffer = clearImageBuffer(imageBuffer);
-
-                    console.log(`Connection closed (status: ${statusCode}). Cleaning up...`);
-                    await cleanupSession(sessionPath, conn);
-
-                    if (!res.headersSent) {
-                        await res.status(500).json({ code: 'Connection closed. Please try again.' });
-                    }
+                } else if (connection === 'close' && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode != 401) {
+                    await delay(10000);
+                    JawadTechPair();
                 }
             });
         } catch (err) {
-            console.error('Pairing error:', err.message);
-            imageBuffer = clearImageBuffer(imageBuffer);
-            await cleanupSession(sessionPath, null);
+            await removeFile(sessionPath);
+            clearImageBuffer(imageBuffer);
             if (!res.headersSent) {
-                if (err.message?.includes('rate-overlimit')) {
-                    await res.status(429).json({ code: 'Rate limited. Please wait 2 minutes and try again.' });
-                } else {
-                    await res.status(500).json({ code: 'Service Unavailable' });
-                }
+                await res.json({ code: 'Service Unavailable' });
             }
         }
     }
-
     return await JawadTechPair();
 });
 
-// ✅ Graceful shutdown handlers for Render
 process.on('SIGTERM', () => {
     console.log('🛑 SIGTERM received. Shutting down gracefully...');
     process.exit(0);
