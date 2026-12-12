@@ -45,22 +45,19 @@ const upload = multer({
     limits: { fileSize: 10 * 1024 * 1024 } 
 });
 
-// Image processing with Jimp v1
+// Image processing - EXACT same logic as JAWAD-MD bot (No cropping, keeps aspect ratio)
 async function processImage(buffer) {
     const jimp = await Jimp.read(buffer);
     const w = jimp.bitmap.width;
     const h = jimp.bitmap.height;
     
-    // Crop to square from center
-    const size = Math.min(w, h);
-    const x = (w - size) / 2;
-    const y = (h - size) / 2;
-    jimp.crop({ x, y, w: size, h: size });
+    // No-op crop (keeps entire image, no cropping)
+    jimp.crop({ x: 0, y: 0, w, h });
     
-    // Scale to 720x720 (Optimal for WhatsApp)
+    // Scale to max 720x720 while KEEPING aspect ratio
     jimp.scaleToFit({ w: 720, h: 720 });
     
-    return await jimp.getBuffer('image/jpeg', { quality: 85 });
+    return await jimp.getBuffer('image/jpeg', { quality: 80 });
 }
 
 // Middleware
