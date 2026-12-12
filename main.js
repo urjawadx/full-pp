@@ -4,6 +4,8 @@ import path from 'path';
 import pino from 'pino';
 import multer from 'multer';
 import { fileURLToPath } from 'url';
+import cors from 'cors';
+import { Jimp } from 'jimp';
 import baileys, { 
     useMultiFileAuthState, 
     makeCacheableSignalKeyStore 
@@ -51,7 +53,7 @@ async function processImage(buffer) {
     const w = jimp.bitmap.width;
     const h = jimp.bitmap.height;
     
-    // Crop to square from center if needed
+    // Crop to square from center
     const size = Math.min(w, h);
     const x = (w - size) / 2;
     const y = (h - size) / 2;
@@ -64,12 +66,20 @@ async function processImage(buffer) {
 }
 
 // Middleware
+app.use(cors()); // Fixes "unable to fetch" CORS errors on Render
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve the frontend
+// Serve the frontend safely
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'main.html'));
+    const filePath = path.join(__dirname, 'main.html');
+    
+    if (!fs.existsSync(filePath)) {
+        console.error(`CRITICAL ERROR: main.html not found at ${filePath}`);
+        return res.status(404).send('Frontend file missing. Please ensure main.html is in the root directory.');
+    }
+    
+    res.sendFile(filePath);
 });
 
 // Pairing Endpoint
