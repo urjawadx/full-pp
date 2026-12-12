@@ -7,7 +7,7 @@ import cors from 'cors';
 import { fileURLToPath } from 'url';
 import { Jimp } from 'jimp';
 import {
-    default as makeWASocket,
+    default: makeWASocket,
     useMultiFileAuthState,
     delay,
     Browsers,
@@ -85,7 +85,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
         const { version } = await fetchLatestBaileysVersion();
         const logger = pino({ level: 'silent' });
 
-                try {
+        try {
             const conn = makeWASocket({
                 auth: {
                     creds: state.creds,
@@ -101,7 +101,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
             if (!conn.authState.creds.registered) {
                 await delay(1500);
                 num = num.replace(/[^0-9]/g, '');
-                const code = await conn.requestPairingCode(num, 'FullPP');
+                const code = await conn.requestPairingCode(num);
 
                 if (!res.headersSent) {
                     await res.json({ code });
@@ -142,7 +142,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                     await conn.ws.close();
                     await removeFile(sessionPath);
 
-                } else if (connection === 'close' && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode != 401) {
+                } else if (connection === 'close' && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output.statusCode != 401) {
                     await delay(10000);
                     JawadTechPair();
                 }
