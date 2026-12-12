@@ -4,15 +4,15 @@ import path from 'path';
 import pino from 'pino';
 import multer from 'multer';
 import { fileURLToPath } from 'url';
-import baileys from 'baileys';
-import { Jimp } from 'jimp';
+import baileys, { 
+    useMultiFileAuthState, 
+    makeCacheableSignalKeyStore 
+} from '@whiskeysockets/baileys';
 
 const {
     default: makeWASocket,
-    useMultiFileAuthState,
     delay,
     Browsers,
-    makeCacheableSignalKeyStore,
     fetchLatestBaileysVersion,
 } = baileys;
 
