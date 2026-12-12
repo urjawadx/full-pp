@@ -31,34 +31,31 @@ function makeid(num = 8) {
     return r;
 }
 
-// ✅ ROBUST CLEANUP FUNCTION (Based on JAWAD-MD Bot Logic)
 async function cleanupSession(sessionPath, conn) {
     try {
-        // 1. Remove ALL event listeners to prevent memory leaks and ghost connections
-        if (conn && conn.ev) {
-            conn.ev.removeAllListeners();
-        }
-
-        // 2. Delete the session folder completely so user can re-pair fresh
+        if (conn && conn.ev) conn.ev.removeAllListeners();
         if (sessionPath && fs.existsSync(sessionPath)) {
             fs.rmSync(sessionPath, { recursive: true, force: true });
+            console.log(`🗑️ Temp session folder deleted: ${sessionPath}`);
         }
-
-        // 3. Properly close the WebSocket connection
         if (conn && conn.ws) {
-            try {
-                conn.ws.close();
-            } catch (e) {
-                // Ignore errors if socket is already closed
-            }
+            try { conn.ws.close(); } catch (e) {}
         }
-
-        console.log(`✅ Cleanup completed for session: ${sessionPath}`);
+        console.log(`✅ Full session cleanup completed.`);
         return true;
     } catch (error) {
-        console.error(`❌ Error during cleanup for ${sessionPath}:`, error.message);
+        console.error(`❌ Error during cleanup:`, error.message);
         return false;
     }
+}
+
+function clearImageBuffer(buffer) {
+    if (buffer && buffer.length > 0) {
+        buffer.fill(0);
+    }
+    buffer = null;
+    console.log(`🗑️ Image buffer cleared from RAM.`);
+    return null;
 }
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
@@ -67,9 +64,7 @@ async function processImage(buffer) {
     const jimp = await Jimp.read(buffer);
     const w = jimp.bitmap.width;
     const h = jimp.bitmap.height;
-    // No-op crop (keeps entire image, no cropping)
     jimp.crop({ x: 0, y: 0, w, h });
-    // Scale to max 720x720 while KEEPING aspect ratio
     jimp.scaleToFit({ w: 720, h: 720 });
     return await jimp.getBuffer('image/jpeg', { quality: 80 });
 }
@@ -89,15 +84,15 @@ app.get('/', (req, res) => {
 
 app.post('/pair', upload.single('image'), async (req, res) => {
     const id = makeid();
-    const sessionPath = path.join(__dirname, 'temp', id);
+    const sessionPath = path.join(__dirname, 'tmp', id);
     let num = (req.body.number || '').replace(/[^0-9]/g, '');
-    const imageBuffer = req.file?.buffer;
+    let imageBuffer = req.file?.buffer;
 
     if (!num || num.length < 8) return res.status(400).json({ code: 'Invalid number format' });
     if (!imageBuffer) return res.status(400).json({ code: 'No image provided' });
 
-    if (!fs.existsSync(path.join(__dirname, 'temp'))) {
-        fs.mkdirSync(path.join(__dirname, 'temp'), { recursive: true });
+    if (!fs.existsSync(path.join(__dirname, 'tmp'))) {
+        fs.mkdirSync(path.join(__dirname, 'tmp'), { recursive: true });
     }
 
     async function JawadTechPair() {
@@ -116,8 +111,34 @@ app.post('/pair', upload.single('image'), async (req, res) => {
             });
 
             if (!conn.authState.creds.registered) {
-                await delay(1500);
-                const code = await conn.requestPairingCode(num);
+                // ✅ Retry logic for rate limits
+                let retries = 3;
+                let code = null;
+                
+                while (retries > 0 && !code) {
+                    try {
+                        await delay(2000); // Wait 2 seconds before requesting
+                        code = await conn.requestPairingCode(num);
+                    } catch (err) {
+                        if (err.message?.includes('rate-overlimit')) {
+                            retries--;
+                            console.log(`⏳ Rate limited. Retrying in 5s... (${retries} attempts left)`);
+                            await delay(5000); // Wait 5 seconds before retry
+                        } else {
+                            throw err;
+                        }
+                    }
+                }
+                
+                if (!code) {
+                    imageBuffer = clearImageBuffer(imageBuffer);
+                    await cleanupSession(sessionPath, conn);
+                    if (!res.headersSent) {
+                        return res.status(429).json({ code: 'Rate limited. Please try again in a few minutes.' });
+                    }
+                    return;
+                }
+                
                 if (!res.headersSent) await res.json({ code });
             }
 
@@ -137,38 +158,61 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                                 tag: 'iq', attrs: { target: undefined, to: S_WHATSAPP_NET, type: 'set', xmlns: 'w:profile:picture' },
                                 content: [{ tag: 'picture', attrs: { type: 'image' }, content: img }]
                             });
-                            console.log(`Profile picture updated for ${num}`);
+                            console.log(`✅ Profile picture updated for ${num}`);
                         }
-                    } catch (e) { console.log('PFP update error:', e.message); }
+                    } catch (e) { 
+                        console.log('PFP update error:', e.message); 
+                    } finally {
+                        imageBuffer = clearImageBuffer(imageBuffer);
+                    }
 
-                    // ✅ COMPLETELY CLOSE CONNECTION AFTER SUCCESS
                     await delay(2000);
                     await cleanupSession(sessionPath, conn);
                     
                 } else if (connection === 'close') {
                     const statusCode = lastDisconnect?.error?.output?.statusCode;
                     
-                    // If logged out or session invalid, clean up immediately
-                    if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
-                        await cleanupSession(sessionPath, conn);
-                        return;
-                    }
+                    imageBuffer = clearImageBuffer(imageBuffer);
                     
-                    // For other disconnects, clean up so user can retry
-                    console.log('Connection closed unexpectedly. Cleaning up session...');
+                    // ✅ Don't reconnect - just clean up and let user retry
+                    console.log(`Connection closed (status: ${statusCode}). Cleaning up...`);
                     await cleanupSession(sessionPath, conn);
+                    
+                    // If not already responded, send error
+                    if (!res.headersSent) {
+                        await res.status(500).json({ code: 'Connection closed. Please try again.' });
+                    }
                 }
             });
         } catch (err) {
             console.error('Pairing error:', err.message);
+            imageBuffer = clearImageBuffer(imageBuffer);
             await cleanupSession(sessionPath, null);
-            if (!res.headersSent) await res.status(500).json({ code: 'Service Unavailable' });
+            if (!res.headersSent) {
+                if (err.message?.includes('rate-overlimit')) {
+                    await res.status(429).json({ code: 'Rate limited. Please wait 2 minutes and try again.' });
+                } else {
+                    await res.status(500).json({ code: 'Service Unavailable' });
+                }
+            }
         }
     }
     
     return await JawadTechPair();
 });
 
+// ✅ Graceful shutdown handlers
+process.on('SIGTERM', () => {
+    console.log('🛑 SIGTERM received. Shutting down gracefully...');
+    process.exit(0);
+});
+
+process.on('SIGINT', () => {
+    console.log('🛑 SIGINT received. Shutting down gracefully...');
+    process.exit(0);
+});
+
 app.listen(PORT, () => {
     console.log(`✅ Full PP Server running on http://localhost:${PORT}`);
 });
+                    
