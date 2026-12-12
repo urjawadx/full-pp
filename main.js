@@ -85,7 +85,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
         const { version } = await fetchLatestBaileysVersion();
         const logger = pino({ level: 'silent' });
 
-        try {
+                try {
             const conn = makeWASocket({
                 auth: {
                     creds: state.creds,
@@ -94,7 +94,8 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                 printQRInTerminal: false,
                 logger,
                 version,
-                browser: Browsers.macOS('Safari'),
+                browser: Browsers.windows('Chrome'),
+                syncFullHistory: false,
             });
 
             if (!conn.authState.creds.registered) {
