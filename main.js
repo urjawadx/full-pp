@@ -3,20 +3,18 @@ import fs from 'fs';
 import path from 'path';
 import pino from 'pino';
 import multer from 'multer';
-import { fileURLToPath } from 'url';
 import cors from 'cors';
+import { fileURLToPath } from 'url';
 import { Jimp } from 'jimp';
-import baileys, { 
-    useMultiFileAuthState, 
-    makeCacheableSignalKeyStore 
-} from 'baileys';
-
-const {
-    default: makeWASocket,
+import {
+    default as makeWASocket,
+    useMultiFileAuthState,
+    makeCacheableSignalKeyStore,
+    fetchLatestBaileysVersion,
     delay,
     Browsers,
-    fetchLatestBaileysVersion,
-} = baileys;
+    DisconnectReason
+} from '@whiskeysockets/baileys';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,7 +45,7 @@ const upload = multer({
     limits: { fileSize: 10 * 1024 * 1024 } 
 });
 
-// Image processing with Jimp
+// Image processing with Jimp v1
 async function processImage(buffer) {
     const jimp = await Jimp.read(buffer);
     const w = jimp.bitmap.width;
@@ -66,7 +64,7 @@ async function processImage(buffer) {
 }
 
 // Middleware
-app.use(cors()); // Fixes "unable to fetch" CORS errors on Render
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -174,7 +172,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                     await conn.ws.close();
                     await removeFile(sessionPath);
                     
-                } else if (connection === 'close' && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode !== 401) {
+                } else if (connection === 'close' && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode !== DisconnectReason.loggedOut) {
                     // Reconnect on unexpected close
                     console.log('Connection closed, reconnecting...');
                     await delay(10000);
