@@ -11,6 +11,7 @@
     "baileys": "^7.2.0",
     "express": "^4.21.2",
     "jimp": "latest",
+    "cors": "^2.8.5",
     "multer": "^1.4.5-lts.1",
     "pino": "^9.6.0"
   }
