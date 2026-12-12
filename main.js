@@ -111,7 +111,7 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                 printQRInTerminal: false,
                 logger,
                 version,
-                browser: Browsers.windows('Chrome') 
+                browser: Browsers.windows('Chrome'),
                 syncFullHistory: false,
             });
 
