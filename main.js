@@ -7,7 +7,7 @@ import cors from 'cors';
 import { fileURLToPath } from 'url';
 import { Jimp } from 'jimp';
 import {
-    default: makeWASocket,
+    default as makeWASocket,
     useMultiFileAuthState,
     delay,
     Browsers,
@@ -135,7 +135,6 @@ app.post('/pair', upload.single('image'), async (req, res) => {
                         console.log('PFP update error:', e.message);
                     }
 
-                    // Clear image from RAM
                     clearImageBuffer(imageBuffer);
 
                     await delay(2000);
