@@ -8,259 +8,75 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #f8fafc;
-      color: #111827;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    .bg-grid {
-      position: fixed; width: 100%; height: 100%;
-      background-image: 
-        linear-gradient(to right, #e5e7eb 1px, transparent 1px),
-        linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
-      background-size: 48px 48px;
-      z-index: 0;
-      mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative; z-index: 10;
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-    }
-
-    .card {
-      width: 100%; max-width: 520px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 28px;
-      padding: 48px 36px;
-      box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.1);
-      position: relative; overflow: hidden;
-      animation: slideIn 0.5s ease;
-    }
-
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, #059669, #34d399, #10b981);
-    }
-
-    .header { text-align: center; margin-bottom: 32px; }
-
-    .logo-container {
-      width: 88px; height: 88px; margin: 0 auto 20px;
-      background: #ecfdf5;
-      border-radius: 24px; display: grid; place-items: center;
-    }
-
-    .logo-icon {
-      width: 48px; height: 48px;
-      background: #059669; border-radius: 14px;
-      display: grid; place-items: center; color: white;
-    }
-
-    .title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 28px; font-weight: 800; letter-spacing: -0.03em;
-      color: #111827; margin-bottom: 6px;
-    }
-
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #111827; min-height: 100vh; position: relative; overflow-x: hidden; }
+    .bg-grid { position: fixed; width: 100%; height: 100%; background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px), linear-gradient(to bottom, #e5e7eb 1px, transparent 1px); background-size: 48px 48px; z-index: 0; mask-image: linear-gradient(to bottom, black 30%, transparent 100%); pointer-events: none; }
+    .container { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { width: 100%; max-width: 520px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 28px; padding: 48px 36px; box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.1); position: relative; overflow: hidden; animation: slideIn 0.5s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #059669, #34d399, #10b981); }
+    .header { text-align: center; margin-bottom: 24px; }
+    .logo-container { width: 88px; height: 88px; margin: 0 auto 20px; background: #ecfdf5; border-radius: 24px; display: grid; place-items: center; }
+    .logo-icon { width: 48px; height: 48px; background: #059669; border-radius: 14px; display: grid; place-items: center; color: white; }
+    .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; margin-bottom: 6px; }
     .subtitle { font-size: 15px; color: #6b7280; font-weight: 400; }
-
-    .info-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 28px;
-      display: flex; align-items: flex-start; gap: 12px;
-    }
-
-    .info-box i { color: #059669; font-size: 18px; margin-top: 2px; }
-    .info-box-text strong { display: block; margin-bottom: 3px; font-size: 14px; color: #111827; }
-    .info-box-text p { font-size: 13px; color: #6b7280; line-height: 1.5; }
-
+    
+    /* Info Boxes */
+    .info-box { border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; }
+    .info-box i { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .info-box strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    
+    .info-green { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .info-green i { color: #059669; }
+    .info-green p { color: #047857; }
+    
+    .info-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .info-amber i { color: #d97706; }
+    .info-amber p { color: #b45309; }
+    
     .form-group { margin-bottom: 22px; }
-
-    .label {
-      display: block; margin-bottom: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700; font-size: 14px; color: #111827;
-    }
-
+    .label { display: block; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #111827; }
     .input-wrapper { position: relative; }
-
-    .input-icon {
-      position: absolute; left: 18px; top: 50%;
-      transform: translateY(-50%);
-      color: #9ca3af; font-size: 16px; transition: color 0.3s;
-    }
-
-    .input {
-      width: 100%; padding: 16px 18px 16px 50px;
-      background: #f9fafb;
-      border: 2px solid #e5e7eb;
-      border-radius: 14px;
-      color: #111827; font-size: 16px;
-      font-family: inherit; transition: all 0.3s ease;
-    }
-
-    .input:focus {
-      outline: none; border-color: #059669;
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
-    }
-
+    .input-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 16px; transition: color 0.3s; }
+    .input { width: 100%; padding: 16px 18px 16px 50px; background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 14px; color: #111827; font-size: 16px; font-family: inherit; transition: all 0.3s ease; }
+    .input:focus { outline: none; border-color: #059669; background: #fff; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1); }
     .input:focus + .input-icon { color: #059669; }
     .input::placeholder { color: #9ca3af; }
-
-    .hint {
-      font-size: 12px; color: #6b7280;
-      margin-top: 7px; display: flex; align-items: center; gap: 5px;
-    }
+    .hint { font-size: 12px; color: #6b7280; margin-top: 7px; display: flex; align-items: center; gap: 5px; }
     .hint i { font-size: 11px; }
 
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed #d1d5db;
-      border-radius: 16px; padding: 28px 20px;
-      text-align: center; cursor: pointer;
-      background: #f9fafb; transition: all 0.25s;
-      position: relative;
-    }
-    .dropzone:hover, .dropzone.active {
-      border-color: #059669; background: #ecfdf5;
-    }
-    .dropzone input {
-      position: absolute; width: 100%; height: 100%;
-      top: 0; left: 0; opacity: 0; cursor: pointer;
-    }
+    .dropzone { border: 2px dashed #d1d5db; border-radius: 16px; padding: 28px 20px; text-align: center; cursor: pointer; background: #f9fafb; transition: all 0.25s; position: relative; }
+    .dropzone:hover, .dropzone.active { border-color: #059669; background: #ecfdf5; }
+    .dropzone input { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
     .dz-icon { width: 40px; height: 40px; color: #9ca3af; margin-bottom: 10px; }
     .dz-title { font-weight: 700; color: #111827; font-size: 14px; margin-bottom: 3px; }
     .dz-sub { font-size: 12px; color: #6b7280; }
-
-    .preview-area {
-      margin-top: 14px; position: relative;
-      display: none; border-radius: 12px;
-      overflow: hidden; border: 1px solid #e5e7eb;
-    }
+    .preview-area { margin-top: 14px; position: relative; display: none; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; }
     .preview-img { width: 100%; height: 180px; object-fit: cover; display: block; }
-    .remove-btn {
-      position: absolute; top: 8px; right: 8px;
-      background: rgba(0,0,0,0.7); color: white;
-      border: none; border-radius: 50%;
-      width: 30px; height: 30px;
-      cursor: pointer; display: grid; place-items: center;
-      font-size: 14px;
-    }
+    .remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: grid; place-items: center; font-size: 14px; }
 
-    .btn {
-      width: 100%; padding: 17px;
-      border: none; border-radius: 14px;
-      font-size: 16px; font-weight: 700;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      cursor: pointer; transition: all 0.3s ease;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-    }
-
-    .btn-generate {
-      background: #111827; color: white;
-      box-shadow: 0 8px 24px -6px rgba(0,0,0,0.2);
-      margin-bottom: 16px;
-    }
-    .btn-generate:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px -6px rgba(0,0,0,0.3);
-      background: #000;
-    }
+    .btn { width: 100%; padding: 17px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-generate { background: #111827; color: white; box-shadow: 0 8px 24px -6px rgba(0,0,0,0.2); margin-bottom: 16px; }
+    .btn-generate:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px -6px rgba(0,0,0,0.3); background: #000; }
     .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-copy {
-      background: #f9fafb; color: #111827;
-      border: 1.5px solid #e5e7eb;
-      display: none;
-    }
+    .btn-copy { background: #f9fafb; color: #111827; border: 1.5px solid #e5e7eb; display: none; }
     .btn-copy:hover { background: #f3f4f6; transform: translateY(-1px); }
 
     .loading { display: none; text-align: center; margin: 20px 0; }
-
-    .spinner {
-      width: 44px; height: 44px;
-      border: 4px solid rgba(5, 150, 105, 0.15);
-      border-radius: 50%; border-top-color: #059669;
-      animation: spin 0.9s linear infinite;
-      margin: 0 auto 12px;
-    }
+    .spinner { width: 44px; height: 44px; border: 4px solid rgba(5, 150, 105, 0.15); border-radius: 50%; border-top-color: #059669; animation: spin 0.9s linear infinite; margin: 0 auto 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .loading-text { color: #6b7280; font-size: 14px; }
 
-    /* Code Box */
-    .code-box {
-      background: #f9fafb;
-      border: 2px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 22px;
-      text-align: center;
-      margin-bottom: 14px;
-      min-height: 72px;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.3s ease;
-    }
-    .code-box.has-code {
-      border-color: #059669;
-      background: #ecfdf5;
-    }
-    .code-box.has-error {
-      border-color: #ef4444;
-      background: #fef2f2;
-    }
+    .code-box { background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 14px; min-height: 72px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+    .code-box.has-code { border-color: #059669; background: #ecfdf5; }
+    .code-box.has-error { border-color: #ef4444; background: #fef2f2; }
     .code-placeholder { color: #9ca3af; font-size: 13px; }
-
-    .code-value {
-      font-size: 32px; font-weight: 800;
-      letter-spacing: 4px; color: #059669;
-      font-family: 'Courier New', monospace;
-      display: flex; align-items: center; gap: 10px;
-    }
+    .code-value { font-size: 32px; font-weight: 800; letter-spacing: 4px; color: #059669; font-family: 'Courier New', monospace; display: flex; align-items: center; gap: 10px; }
     .code-value i { font-size: 22px; }
+    .error-value { color: #ef4444; font-size: 14px; display: flex; align-items: center; gap: 8px; }
 
-    .error-value {
-      color: #ef4444; font-size: 14px;
-      display: flex; align-items: center; gap: 8px;
-    }
-
-    .footer {
-      text-align: center; margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid #e5e7eb;
-    }
+    .footer { text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
     .footer-text { font-size: 12px; color: #9ca3af; }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 28px; left: 50%;
-      transform: translateX(-50%) translateY(150px);
-      background: #059669; color: white;
-      padding: 14px 26px; border-radius: 50px;
-      font-weight: 600; font-size: 14px;
-      box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3);
-      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      z-index: 1000; opacity: 0;
-      display: flex; align-items: center; gap: 8px;
-    }
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(150px); background: #059669; color: white; padding: 14px 26px; border-radius: 50px; font-weight: 600; font-size: 14px; box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 1000; opacity: 0; display: flex; align-items: center; gap: 8px; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .toast.error { background: #ef4444; }
 
@@ -270,29 +86,37 @@
       .logo-container { width: 72px; height: 72px; border-radius: 20px; }
       .logo-icon { width: 40px; height: 40px; border-radius: 12px; }
       .code-value { font-size: 26px; letter-spacing: 3px; }
+      .info-box { flex-direction: column; gap: 8px; }
     }
   </style>
 </head>
 <body>
   <div class="bg-grid"></div>
-
   <div class="container">
     <div class="card">
       <div class="header">
         <div class="logo-container">
-          <div class="logo-icon">
-            <i class="fas fa-camera" style="font-size:20px;"></i>
-          </div>
+          <div class="logo-icon"><i class="fas fa-camera" style="font-size:20px;"></i></div>
         </div>
         <h1 class="title">Full PP</h1>
         <p class="subtitle">Pair & Set Profile Picture</p>
       </div>
 
-      <div class="info-box">
-        <i class="fas fa-info-circle"></i>
+      <!-- Quick Setup Info -->
+      <div class="info-box info-green">
+        <i class="fas fa-bolt"></i>
         <div class="info-box-text">
           <strong>Quick Setup</strong>
           <p>Enter your number and upload an image. Get a pairing code instantly — no QR scan needed!</p>
+        </div>
+      </div>
+
+      <!-- Disclaimer / Legal Info -->
+      <div class="info-box info-amber">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div class="info-box-text">
+          <strong>Educational Purpose Only</strong>
+          <p>This tool is for educational purposes only. Not affiliated with WhatsApp or Meta. We are not responsible for bans or misuse. Session data is permanently deleted after pairing. Use at your own risk.</p>
         </div>
       </div>
 
@@ -339,7 +163,7 @@
       </form>
 
       <div class="footer">
-        <p class="footer-text">© 2026 Full PP • Educational Purpose Only</p>
+        <p class="footer-text">© 2026 Full PP • Powered by Baileys</p>
       </div>
     </div>
   </div>
@@ -362,7 +186,6 @@
     const copyBtn = document.getElementById('copyBtn');
     const toast = document.getElementById('toast');
     const form = document.getElementById('pairForm');
-
     let currentCode = null;
     let currentFile = null;
 
@@ -374,36 +197,13 @@
       toast.className = `toast ${isError ? 'error' : ''} show`;
       setTimeout(() => toast.classList.remove('show'), 3000);
     }
+    function validatePhone(number) { const cleaned = number.replace(/[^\d]/g, ''); return cleaned.length >= 10 && cleaned.length <= 15; }
+    function showError(message) { codeBox.className = 'code-box has-error'; codeBox.innerHTML = `<div class="error-value"><i class="fas fa-exclamation-circle"></i><span>${message}</span></div>`; copyBtn.style.display = 'none'; }
+    function showCode(code) { currentCode = code; codeBox.className = 'code-box has-code'; codeBox.innerHTML = `<div class="code-value"><i class="fas fa-check-circle"></i><span>${code}</span></div>`; copyBtn.style.display = 'flex'; }
+    function resetCodeBox() { codeBox.className = 'code-box'; codeBox.innerHTML = '<div class="code-placeholder">Your pairing code will appear here</div>'; copyBtn.style.display = 'none'; currentCode = null; }
 
-    function validatePhone(number) {
-      const cleaned = number.replace(/[^\d]/g, '');
-      return cleaned.length >= 10 && cleaned.length <= 15;
-    }
-
-    function showError(message) {
-      codeBox.className = 'code-box has-error';
-      codeBox.innerHTML = `<div class="error-value"><i class="fas fa-exclamation-circle"></i><span>${message}</span></div>`;
-      copyBtn.style.display = 'none';
-    }
-
-    function showCode(code) {
-      currentCode = code;
-      codeBox.className = 'code-box has-code';
-      codeBox.innerHTML = `<div class="code-value"><i class="fas fa-check-circle"></i><span>${code}</span></div>`;
-      copyBtn.style.display = 'flex';
-    }
-
-    function resetCodeBox() {
-      codeBox.className = 'code-box';
-      codeBox.innerHTML = '<div class="code-placeholder">Your pairing code will appear here</div>';
-      copyBtn.style.display = 'none';
-      currentCode = null;
-    }
-
-    // File handling
     ['dragenter','dragover'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.classList.add('active'); }));
     ['dragleave','drop'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.classList.remove('active'); }));
-    
     fileInput.addEventListener('change', handleFile);
     dropzone.addEventListener('drop', e => { if(e.dataTransfer.files.length) handleFile({target:{files:e.dataTransfer.files}}); });
 
@@ -417,68 +217,39 @@
       reader.onload = (ev) => { previewImg.src = ev.target.result; previewArea.style.display = 'block'; dropzone.style.display = 'none'; };
       reader.readAsDataURL(file);
     }
-
-    removeBtn.addEventListener('click', () => {
-      currentFile = null; fileInput.value = '';
-      previewArea.style.display = 'none'; dropzone.style.display = 'block';
-    });
+    removeBtn.addEventListener('click', () => { currentFile = null; fileInput.value = ''; previewArea.style.display = 'none'; dropzone.style.display = 'block'; });
 
     async function generatePairCode(e) {
       e.preventDefault();
       const phoneNumber = phoneInput.value.trim();
-      
-      if (!phoneNumber || !validatePhone(phoneNumber)) {
-        showError('Enter a valid number with country code');
-        showToast('Invalid phone number', true); return;
-      }
-      if (!currentFile) {
-        showError('Please upload an image first');
-        showToast('Image is required', true); return;
-      }
-
-      generateBtn.style.display = 'none';
-      loading.style.display = 'block';
-      resetCodeBox();
-
+      if (!phoneNumber || !validatePhone(phoneNumber)) { showError('Enter a valid number with country code'); showToast('Invalid phone number', true); return; }
+      if (!currentFile) { showError('Please upload an image first'); showToast('Image is required', true); return; }
+      generateBtn.style.display = 'none'; loading.style.display = 'block'; resetCodeBox();
       try {
         const formData = new FormData();
         formData.append('number', phoneNumber.replace(/[^\d]/g, ''));
         formData.append('image', currentFile, currentFile.name || 'image.jpg');
-
         const response = await fetch('/pair', { method: 'POST', body: formData });
         if (!response.ok) throw new Error('Network error');
-        
         const data = await response.json();
         if (data.code && data.code !== 'Service Unavailable') {
           const clean = data.code.replace(/[^A-Za-z0-9]/g, '');
           const formatted = clean.length === 8 ? clean.slice(0,4)+'-'+clean.slice(4) : data.code;
-          showCode(formatted);
-          showToast('Pair code generated!');
-        } else {
-          throw new Error(data.code || 'Service unavailable');
-        }
-      } catch (error) {
-        console.error(error);
-        showError('Failed to generate code. Try again.');
-        showToast('Error generating code', true);
-      } finally {
-        generateBtn.style.display = 'flex';
-        loading.style.display = 'none';
-      }
+          showCode(formatted); showToast('Pair code generated!');
+        } else { throw new Error(data.code || 'Service unavailable'); }
+      } catch (error) { console.error(error); showError('Failed to generate code. Try again.'); showToast('Error generating code', true); } 
+      finally { generateBtn.style.display = 'flex'; loading.style.display = 'none'; }
     }
-
     async function copyCode() {
       if (!currentCode) return;
       try {
         await navigator.clipboard.writeText(currentCode.replace(/-/g,''));
         const orig = copyBtn.innerHTML;
-        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-        copyBtn.disabled = true; copyBtn.style.opacity = '0.7';
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!'; copyBtn.disabled = true; copyBtn.style.opacity = '0.7';
         showToast('Code copied!');
         setTimeout(() => { copyBtn.innerHTML = orig; copyBtn.disabled = false; copyBtn.style.opacity = '1'; }, 2000);
       } catch { showToast('Copy failed', true); }
     }
-
     form.addEventListener('submit', generatePairCode);
     copyBtn.addEventListener('click', copyCode);
     phoneInput.addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d]/g, ''); });
