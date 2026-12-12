@@ -5,36 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>Full PP | Pair & Set Profile Picture</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #111827; min-height: 100vh; position: relative; overflow-x: hidden; }
-    .bg-grid { position: fixed; width: 100%; height: 100%; background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px), linear-gradient(to bottom, #e5e7eb 1px, transparent 1px); background-size: 48px 48px; z-index: 0; mask-image: linear-gradient(to bottom, black 30%, transparent 100%); pointer-events: none; }
-    .container { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .card { width: 100%; max-width: 520px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 28px; padding: 48px 36px; box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.1); position: relative; overflow: hidden; animation: slideIn 0.5s ease; }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
-    .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #059669, #34d399, #10b981); }
-    .header { text-align: center; margin-bottom: 32px; }
-    .logo-container { width: 88px; height: 88px; margin: 0 auto 20px; background: #ecfdf5; border-radius: 24px; display: grid; place-items: center; }
-    .logo-icon { width: 48px; height: 48px; background: #059669; border-radius: 14px; display: grid; place-items: center; color: white; }
-    .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; margin-bottom: 6px; }
-    .subtitle { font-size: 15px; color: #6b7280; font-weight: 400; }
-
-    /* Info Boxes */
-    .info-box { border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; }
-    .info-box i { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
-    .info-box strong { display: block; margin-bottom: 3px; font-size: 14px; }
-
+    
+    /* Subtle grid background */
+    .bg-grid { position: fixed; width: 100%; height: 100%; background-image: linear-gradient(to right, #e5e7eb 1px, transparent 1px), linear-gradient(to bottom, #e5e7eb 1px, transparent 1px); background-size: 48px 48px; z-index: 0; pointer-events: none; opacity: 0.6; }
+    .bg-grid::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 0%, #f8fafc 70%); }
+    
+    /* Main layout */
+    .page-wrapper { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    
+    /* DESKTOP: Two-column layout */
+    .desktop-layout { display: none; max-width: 1100px; width: 100%; gap: 48px; align-items: center; }
+    
+    .left-panel { flex: 1; padding: 20px 0; }
+    .left-panel .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+    .left-panel .brand-icon { width: 52px; height: 52px; background: #059669; border-radius: 14px; display: grid; place-items: center; color: white; font-size: 22px; }
+    .left-panel .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #111827; }
+    
+    .left-panel h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #111827; margin-bottom: 16px; }
+    .left-panel h1 span { color: #059669; }
+    .left-panel .tagline { font-size: 18px; color: #6b7280; line-height: 1.6; margin-bottom: 40px; max-width: 440px; }
+    
+    .stats-row { display: flex; gap: 32px; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid #e5e7eb; }
+    .stat-item b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; color: #111827; }
+    .stat-item span { font-size: 13px; color: #6b7280; }
+    
+    /* Info boxes on desktop */
+    .info-box { border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.5; }
+    .info-box i { font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+    .info-box strong { display: block; margin-bottom: 3px; font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    
     .info-blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
     .info-blue i { color: #2563eb; }
     .info-blue p { color: #1d4ed8; }
     .info-blue a { color: #1e40af; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .info-blue a:hover { color: #1e3a8a; }
-
-    .info-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; margin-top: 8px; }
+    
+    .info-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
     .info-amber i { color: #d97706; }
     .info-amber p { color: #b45309; }
-
+    
+    /* Right panel - Form card */
+    .right-panel { flex: 1; max-width: 480px; }
+    .form-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 24px; padding: 40px 36px; box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.1); position: relative; overflow: hidden; animation: slideIn 0.5s ease; }
+    .form-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #059669, #34d399, #10b981); }
+    
+    /* MOBILE: Single card layout */
+    .mobile-card { display: block; width: 100%; max-width: 520px; }
+    .mobile-card .form-card { padding: 48px 36px; }
+    .mobile-header { text-align: center; margin-bottom: 32px; }
+    .mobile-header .logo-container { width: 88px; height: 88px; margin: 0 auto 20px; background: #ecfdf5; border-radius: 24px; display: grid; place-items: center; }
+    .mobile-header .logo-icon { width: 48px; height: 48px; background: #059669; border-radius: 14px; display: grid; place-items: center; color: white; }
+    .mobile-header .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #111827; margin-bottom: 6px; }
+    .mobile-header .subtitle { font-size: 15px; color: #6b7280; font-weight: 400; }
+    
+    /* Form elements (shared) */
     .form-group { margin-bottom: 22px; }
     .label { display: block; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #111827; }
     .input-wrapper { position: relative; }
@@ -45,31 +73,31 @@
     .input::placeholder { color: #9ca3af; }
     .hint { font-size: 12px; color: #6b7280; margin-top: 7px; display: flex; align-items: center; gap: 5px; }
     .hint i { font-size: 11px; }
-
+    
     .dropzone { border: 2px dashed #d1d5db; border-radius: 16px; padding: 28px 20px; text-align: center; cursor: pointer; background: #f9fafb; transition: all 0.25s; position: relative; }
     .dropzone:hover, .dropzone.active { border-color: #059669; background: #ecfdf5; }
     .dropzone input { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
     .dz-icon { width: 40px; height: 40px; color: #9ca3af; margin-bottom: 10px; }
     .dz-title { font-weight: 700; color: #111827; font-size: 14px; margin-bottom: 3px; }
     .dz-sub { font-size: 12px; color: #6b7280; }
-
-    /* ✅ Preview now shows FULL image (no crop) */
+    
     .preview-area { margin-top: 14px; position: relative; display: none; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; background: #f3f4f6; }
     .preview-img { width: 100%; height: auto; max-height: 320px; object-fit: contain; display: block; }
     .remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: grid; place-items: center; font-size: 14px; }
-
+    
     .btn { width: 100%; padding: 17px; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-generate { background: #111827; color: white; box-shadow: 0 8px 24px -6px rgba(0,0,0,0.2); margin-bottom: 16px; }
     .btn-generate:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px -6px rgba(0,0,0,0.3); background: #000; }
     .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-copy { background: #f9fafb; color: #111827; border: 1.5px solid #e5e7eb; display: none; }
     .btn-copy:hover { background: #f3f4f6; transform: translateY(-1px); }
-
+    
     .loading { display: none; text-align: center; margin: 20px 0; }
     .spinner { width: 44px; height: 44px; border: 4px solid rgba(5, 150, 105, 0.15); border-radius: 50%; border-top-color: #059669; animation: spin 0.9s linear infinite; margin: 0 auto 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
     .loading-text { color: #6b7280; font-size: 14px; }
-
+    
     .code-box { background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 14px; min-height: 72px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
     .code-box.has-code { border-color: #059669; background: #ecfdf5; }
     .code-box.has-error { border-color: #ef4444; background: #fef2f2; }
@@ -77,108 +105,212 @@
     .code-value { font-size: 32px; font-weight: 800; letter-spacing: 4px; color: #059669; font-family: 'Courier New', monospace; display: flex; align-items: center; gap: 10px; }
     .code-value i { font-size: 22px; }
     .error-value { color: #ef4444; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-
+    
     .footer { text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
     .footer-text { font-size: 12px; color: #9ca3af; }
     .footer-text b { color: #059669; font-weight: 700; }
-
+    
     .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(150px); background: #059669; color: white; padding: 14px 26px; border-radius: 50px; font-weight: 600; font-size: 14px; box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 1000; opacity: 0; display: flex; align-items: center; gap: 8px; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .toast.error { background: #ef4444; }
-
-    @media (max-width: 580px) {
-      .card { padding: 36px 22px; border-radius: 22px; }
-      .title { font-size: 24px; }
-      .logo-container { width: 72px; height: 72px; border-radius: 20px; }
-      .logo-icon { width: 40px; height: 40px; border-radius: 12px; }
+    
+    /* RESPONSIVE BREAKPOINTS */
+    @media (min-width: 900px) {
+      .desktop-layout { display: flex; }
+      .mobile-card { display: none; }
+    }
+    
+    @media (max-width: 899px) {
+      .desktop-layout { display: none; }
+      .mobile-card { display: block; }
+      .page-wrapper { padding: 20px; }
+      .mobile-card .form-card { padding: 36px 22px; border-radius: 22px; }
+      .mobile-header .title { font-size: 24px; }
+      .mobile-header .logo-container { width: 72px; height: 72px; border-radius: 20px; }
+      .mobile-header .logo-icon { width: 40px; height: 40px; border-radius: 12px; }
       .code-value { font-size: 26px; letter-spacing: 3px; }
       .info-box { flex-direction: column; gap: 8px; }
+    }
+    
+    @media (max-width: 480px) {
+      .mobile-card .form-card { padding: 28px 18px; }
+      .left-panel h1 { font-size: 36px; }
     }
   </style>
 </head>
 <body>
   <div class="bg-grid"></div>
-  <div class="container">
-    <div class="card">
-      <div class="header">
-        <div class="logo-container">
-          <div class="logo-icon"><i class="fas fa-camera" style="font-size:20px;"></i></div>
+  
+  <div class="page-wrapper">
+    
+    <!-- DESKTOP LAYOUT (Two columns) -->
+    <div class="desktop-layout">
+      <div class="left-panel">
+        <div class="brand">
+          <div class="brand-icon"><i class="fas fa-camera"></i></div>
+          <div class="brand-name">Full PP</div>
         </div>
-        <h1 class="title">Full PP</h1>
-        <p class="subtitle">Pair & Set Profile Picture</p>
-      </div>
-
-      <form id="pairForm">
-        <div class="form-group">
-          <label class="label">WhatsApp Number</label>
-          <div class="input-wrapper">
-            <input type="tel" id="phoneNumber" class="input" placeholder="92342758xxxxx" pattern="[0-9]+" required>
-            <i class="fas fa-phone input-icon"></i>
-          </div>
-          <div class="hint"><i class="fas fa-lightbulb"></i> Include country code. No spaces or + sign.</div>
+        
+        <h1>Pair & Set Your<br><span>Profile Picture</span></h1>
+        <p class="tagline">Upload a high-resolution image and get an instant pairing code. No QR scan needed — works on any device.</p>
+        
+        <div class="stats-row">
+          <div class="stat-item"><b>8-digit</b><span>Pairing Code</span></div>
+          <div class="stat-item"><b>10 MB</b><span>Image Limit</span></div>
+          <div class="stat-item"><b>0</b><span>Data Stored</span></div>
+          <div class="stat-item"><b>100%</b><span>Free</span></div>
         </div>
-
-        <div class="form-group">
-          <label class="label">Profile Image</label>
-          <div class="dropzone" id="dropzone">
-            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
-            <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <div class="dz-title">Click to upload or drop image</div>
-            <div class="dz-sub">JPG, PNG or WEBP — Max 10 MB</div>
-          </div>
-          <div class="preview-area" id="previewArea">
-            <img id="previewImg" class="preview-img" src="" alt="Preview">
-            <button type="button" class="remove-btn" id="removeBtn">✕</button>
+        
+        <div class="info-box info-blue">
+          <i class="fas fa-code"></i>
+          <div>
+            <strong>About Baileys</strong>
+            <p>Powered by <a href="https://github.com/WhiskeySockets/Baileys" target="_blank" rel="noopener">Baileys</a>, an open-source WhatsApp Web API. Creates a temporary session, updates your picture, then deletes everything.</p>
           </div>
         </div>
-
-        <button type="submit" class="btn btn-generate" id="generateBtn">
-          <i class="fas fa-key"></i> Generate Pairing Code
-        </button>
-
-        <div class="loading" id="loading">
-          <div class="spinner"></div>
-          <p class="loading-text">Generating your pair code...</p>
-        </div>
-
-        <div class="code-box" id="codeBox">
-          <div class="code-placeholder">Your pairing code will appear here</div>
-        </div>
-
-        <button type="button" class="btn btn-copy" id="copyBtn">
-          <i class="fas fa-copy"></i> Copy Code
-        </button>
-      </form>
-
-      <!-- Baileys Info Box with Link -->
-      <div class="info-box info-blue">
-        <i class="fas fa-code"></i>
-        <div class="info-box-text">
-          <strong>About Baileys</strong>
-          <p>This tool is powered by <a href="https://github.com/WhiskeySockets/Baileys" target="_blank" rel="noopener">Baileys</a>, an open-source WhatsApp Web API library. It creates a temporary linked session to update your picture, then deletes everything. No data is ever stored.</p>
+        
+        <div class="info-box info-amber">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div>
+            <strong>Disclaimer</strong>
+            <p>I am not responsible for anything. This project is created strictly for educational and research purposes only. Any misuse is entirely the user's responsibility. Use at your own risk.</p>
+          </div>
         </div>
       </div>
-
-      <!-- Disclaimer -->
-      <div class="info-box info-amber">
-        <i class="fas fa-exclamation-triangle"></i>
-        <div class="info-box-text">
-          <strong>Disclaimer</strong>
-          <p>I am not responsible for anything. This project is created strictly for educational and research purposes only. Any misuse of this tool for unauthorized activities, spamming, or violating WhatsApp's Terms of Service is entirely the user's responsibility. Use it at your own risk.</p>
+      
+      <div class="right-panel">
+        <div class="form-card">
+          <form id="pairForm">
+            <div class="form-group">
+              <label class="label">WhatsApp Number</label>
+              <div class="input-wrapper">
+                <input type="tel" id="phoneNumber" class="input" placeholder="92342758xxxxx" pattern="[0-9]+" required>
+                <i class="fas fa-phone input-icon"></i>
+              </div>
+              <div class="hint"><i class="fas fa-lightbulb"></i> Include country code. No spaces or + sign.</div>
+            </div>
+            
+            <div class="form-group">
+              <label class="label">Profile Image</label>
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
+                <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <div class="dz-title">Click to upload or drop image</div>
+                <div class="dz-sub">JPG, PNG or WEBP — Max 10 MB</div>
+              </div>
+              <div class="preview-area" id="previewArea">
+                <img id="previewImg" class="preview-img" src="" alt="Preview">
+                <button type="button" class="remove-btn" id="removeBtn">✕</button>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-generate" id="generateBtn">
+              <i class="fas fa-key"></i> Generate Pairing Code
+            </button>
+            
+            <div class="loading" id="loading">
+              <div class="spinner"></div>
+              <p class="loading-text">Generating your pair code...</p>
+            </div>
+            
+            <div class="code-box" id="codeBox">
+              <div class="code-placeholder">Your pairing code will appear here</div>
+            </div>
+            
+            <button type="button" class="btn btn-copy" id="copyBtn">
+              <i class="fas fa-copy"></i> Copy Code
+            </button>
+          </form>
+          
+          <div class="footer">
+            <p class="footer-text">© 2026 Full PP • Powered by <b>JawadTech</b></p>
+          </div>
         </div>
-      </div>
-
-      <div class="footer">
-        <p class="footer-text">© 2026 Full PP • Powered by <b>JawadTech</b></p>
       </div>
     </div>
+    
+    <!-- MOBILE LAYOUT (Single card) -->
+    <div class="mobile-card">
+      <div class="form-card">
+        <div class="mobile-header">
+          <div class="logo-container">
+            <div class="logo-icon"><i class="fas fa-camera" style="font-size:20px;"></i></div>
+          </div>
+          <h1 class="title">Full PP</h1>
+          <p class="subtitle">Pair & Set Profile Picture</p>
+        </div>
+        
+        <form id="pairForm">
+          <div class="form-group">
+            <label class="label">WhatsApp Number</label>
+            <div class="input-wrapper">
+              <input type="tel" id="phoneNumber" class="input" placeholder="92342758xxxxx" pattern="[0-9]+" required>
+              <i class="fas fa-phone input-icon"></i>
+            </div>
+            <div class="hint"><i class="fas fa-lightbulb"></i> Include country code. No spaces or + sign.</div>
+          </div>
+          
+          <div class="form-group">
+            <label class="label">Profile Image</label>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
+              <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <div class="dz-title">Click to upload or drop image</div>
+              <div class="dz-sub">JPG, PNG or WEBP — Max 10 MB</div>
+            </div>
+            <div class="preview-area" id="previewArea">
+              <img id="previewImg" class="preview-img" src="" alt="Preview">
+              <button type="button" class="remove-btn" id="removeBtn">✕</button>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-generate" id="generateBtn">
+            <i class="fas fa-key"></i> Generate Pairing Code
+          </button>
+          
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p class="loading-text">Generating your pair code...</p>
+          </div>
+          
+          <div class="code-box" id="codeBox">
+            <div class="code-placeholder">Your pairing code will appear here</div>
+          </div>
+          
+          <button type="button" class="btn btn-copy" id="copyBtn">
+            <i class="fas fa-copy"></i> Copy Code
+          </button>
+        </form>
+        
+        <div class="info-box info-blue" style="margin-top: 20px;">
+          <i class="fas fa-code"></i>
+          <div>
+            <strong>About Baileys</strong>
+            <p>Powered by <a href="https://github.com/WhiskeySockets/Baileys" target="_blank" rel="noopener">Baileys</a>, an open-source WhatsApp Web API. Creates a temporary session, updates your picture, then deletes everything.</p>
+          </div>
+        </div>
+        
+        <div class="info-box info-amber">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div>
+            <strong>Disclaimer</strong>
+            <p>I am not responsible for anything. This project is created strictly for educational and research purposes only. Any misuse is entirely the user's responsibility. Use at your own risk.</p>
+          </div>
+        </div>
+        
+        <div class="footer">
+          <p class="footer-text">© 2026 Full PP • Powered by <b>JawadTech</b></p>
+        </div>
+      </div>
+    </div>
+    
   </div>
-
+  
   <div class="toast" id="toast">
     <i class="fas fa-check-circle"></i>
     <span>Code copied successfully!</span>
   </div>
-
+  
   <script>
     const phoneInput = document.getElementById('phoneNumber');
     const dropzone = document.getElementById('dropzone');
@@ -194,7 +326,7 @@
     const form = document.getElementById('pairForm');
     let currentCode = null;
     let currentFile = null;
-
+    
     function showToast(message, isError = false) {
       const toastIcon = toast.querySelector('i');
       const toastText = toast.querySelector('span');
@@ -207,12 +339,12 @@
     function showError(message) { codeBox.className = 'code-box has-error'; codeBox.innerHTML = `<div class="error-value"><i class="fas fa-exclamation-circle"></i><span>${message}</span></div>`; copyBtn.style.display = 'none'; }
     function showCode(code) { currentCode = code; codeBox.className = 'code-box has-code'; codeBox.innerHTML = `<div class="code-value"><i class="fas fa-check-circle"></i><span>${code}</span></div>`; copyBtn.style.display = 'flex'; }
     function resetCodeBox() { codeBox.className = 'code-box'; codeBox.innerHTML = '<div class="code-placeholder">Your pairing code will appear here</div>'; copyBtn.style.display = 'none'; currentCode = null; }
-
+    
     ['dragenter','dragover'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.classList.add('active'); }));
     ['dragleave','drop'].forEach(e => dropzone.addEventListener(e, ev => { ev.preventDefault(); dropzone.classList.remove('active'); }));
     fileInput.addEventListener('change', handleFile);
     dropzone.addEventListener('drop', e => { if(e.dataTransfer.files.length) handleFile({target:{files:e.dataTransfer.files}}); });
-
+    
     function handleFile(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -224,7 +356,7 @@
       reader.readAsDataURL(file);
     }
     removeBtn.addEventListener('click', () => { currentFile = null; fileInput.value = ''; previewArea.style.display = 'none'; dropzone.style.display = 'block'; });
-
+    
     async function generatePairCode(e) {
       e.preventDefault();
       const phoneNumber = phoneInput.value.trim();
