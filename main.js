@@ -6,15 +6,15 @@ import multer from 'multer';
 import cors from 'cors';
 import { fileURLToPath } from 'url';
 import { Jimp } from 'jimp';
-import {
-    default: makeWASocket,
+
+import makeWASocket, {
     useMultiFileAuthState,
-    delay,
-    Browsers,
-    makeCacheableSignalKeyStore,
     DisconnectReason,
-    fetchLatestBaileysVersion
-} from '@whiskeysockets/baileys';
+    delay,
+    makeCacheableSignalKeyStore,
+    fetchLatestBaileysVersion,
+    Browsers
+} from 'baileys';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
